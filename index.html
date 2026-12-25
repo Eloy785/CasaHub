@@ -65,9 +65,9 @@ a{color:#bfd5ff}
 #calendar th{font-size:12px;color:#bdd0fa;font-weight:400;padding:2px}
 #calendar td{height:26px;border-radius:6px}
 #calendar td.today{background:#86adff;color:#071638;font-weight:700}
-#todoForm{display:table;width:100%;margin-bottom:8px}
-#todoInput{display:table-cell;width:100%;min-width:0;border-radius:8px;border:1px solid #5378cf;background:#18377f;padding:9px;color:white;font-size:16px}
-#todoForm button{display:table-cell;white-space:nowrap;font-size:17px;padding:7px 10px;min-height:40px}
+#todoForm{position:relative;width:100%;padding-right:52px;margin-bottom:8px}
+#todoInput{display:block;width:100%;min-width:0;height:44px;border-radius:8px;border:1px solid #5378cf;background:#18377f;padding:9px;color:white;font-size:16px}
+#todoForm button{position:absolute;top:0;right:0;width:44px;height:44px;min-height:44px;white-space:nowrap;font-size:23px;line-height:1;padding:0;text-align:center}
 #todos{max-height:143px;overflow:auto;list-style:none;margin:0;padding:0}
 #todos li{padding:7px 0;border-bottom:1px solid rgba(255,255,255,.12);display:table;width:100%;table-layout:fixed}
 #todos li span{display:table-cell;vertical-align:middle;word-wrap:break-word;font-size:15px;padding:0 6px}
@@ -138,7 +138,7 @@ a{color:#bfd5ff}
 </div>
 <div class="panel">
 <h2>Pendientes</h2>
-<form id="todoForm"><input id="todoInput" type="text" maxlength="120" placeholder="Agregar pendiente" aria-label="Nuevo pendiente"><button type="submit">+</button></form>
+<form id="todoForm"><input id="todoInput" type="text" maxlength="120" placeholder="Agregar pendiente" aria-label="Nuevo pendiente"><button type="submit" aria-label="Agregar pendiente">+</button></form>
 <div class="sub" id="todoStatus">Se guardan en este dispositivo.</div>
 <ul id="todos"></ul>
 </div>
