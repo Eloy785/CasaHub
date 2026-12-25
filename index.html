@@ -12,20 +12,23 @@
 
 <title>CasaHub</title>
 <style>
+@font-face{font-family:"Casa Space";src:url("fonts/SpaceGrotesk-Regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Casa Space";src:url("fonts/SpaceGrotesk-Medium.ttf") format("truetype");font-style:normal;font-weight:500;font-display:swap}
+@font-face{font-family:"Casa Rajdhani";src:url("fonts/Rajdhani-SemiBold.ttf") format("truetype");font-style:normal;font-weight:600;font-display:swap}
 *{-webkit-box-sizing:border-box;box-sizing:border-box}
-html,body{margin:0;min-height:100%;font-family:"Avenir Next",Avenir,"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;color:#fff;background:#071638}
+html,body{margin:0;min-height:100%;font-family:"Casa Space","Avenir Next",Avenir,"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;color:#fff;background:#071638}
 body{font-size:17px;font-weight:400;letter-spacing:.02em}
 #wall,#wallNext{position:fixed;top:0;right:0;bottom:0;left:0;background-color:#173a9d;background-position:center center;background-size:cover;background-repeat:no-repeat;z-index:0;opacity:1;-webkit-transition:opacity 1.15s ease-in-out;transition:opacity 1.15s ease-in-out;pointer-events:none}
 #wallNext{opacity:0}
-#shade{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(7,25,78,.28);background:linear-gradient(to bottom,rgba(6,20,65,.66),rgba(12,37,106,.10) 45%,rgba(7,24,77,.85));z-index:2;pointer-events:none}
+#shade{position:fixed;top:0;right:0;bottom:0;left:0;background:transparent;background:linear-gradient(to bottom,rgba(0,0,0,.46) 0%,rgba(0,0,0,0) 34%,rgba(0,0,0,0) 70%,rgba(0,0,0,.22) 100%);z-index:2;pointer-events:none}
 #app{position:relative;z-index:3;padding:25px 28px 18px;min-height:100vh}
 .top{display:table;width:100%;table-layout:fixed}
 .left,.right{display:table-cell;vertical-align:top}.right{text-align:right;width:36%}
-.brand{font-size:16px;letter-spacing:2px;text-transform:uppercase;font-weight:600;color:#c4d9ff;margin:0 0 8px}
-#clock{font-family:"DIN Alternate","Avenir Next",Avenir,"Helvetica Neue",sans-serif;font-size:104px;line-height:.95;font-weight:500;letter-spacing:-2px;font-variant-numeric:tabular-nums;text-shadow:0 2px 12px rgba(0,0,0,.28)}
-#date{font-size:24px;font-weight:500;margin-top:11px;line-height:1.3}
-#temp{font-family:"DIN Alternate","Avenir Next",Avenir,"Helvetica Neue",sans-serif;font-size:54px;font-weight:500;letter-spacing:-1px;line-height:1.05}
-#condition{font-size:18px;margin-top:5px}
+.brand{font-family:"Casa Rajdhani","Casa Space",sans-serif;font-size:19px;letter-spacing:2.4px;text-transform:uppercase;font-weight:600;color:#c4d9ff;margin:0 0 8px}
+#clock{font-family:"Casa Rajdhani","DIN Alternate","Avenir Next",sans-serif;font-size:118px;line-height:.85;font-weight:600;letter-spacing:1.5px;font-variant-numeric:tabular-nums;text-shadow:0 2px 13px rgba(0,0,0,.55)}
+#date{font-size:23px;font-weight:500;margin-top:11px;line-height:1.3;text-shadow:0 2px 8px rgba(0,0,0,.65)}
+#temp{font-family:"Casa Rajdhani","DIN Alternate","Avenir Next",sans-serif;font-size:61px;font-weight:600;letter-spacing:.3px;line-height:1;text-shadow:0 2px 9px rgba(0,0,0,.65)}
+#condition{font-size:18px;margin-top:5px;text-shadow:0 2px 8px rgba(0,0,0,.65)}
 #forecast{margin-top:10px;font-size:14px;color:#edf4ff;line-height:1.45}
 #weatherStatus{font-size:12px;color:#d5e5ff;margin-top:5px}
 button,select,input{font:inherit}
@@ -44,8 +47,8 @@ button:focus,select:focus,input:focus,a:focus{outline:2px solid #a6c8ff;outline-
 #actions button{margin:0 5px 6px 0;font-size:15px}
 #gallery{padding-top:20px;padding-bottom:15px;min-height:225px;position:relative}
 #galleryInfo{display:inline-block;background:rgba(14,39,112,.82);padding:15px 20px;border-radius:12px;max-width:88%;border:1px solid rgba(255,255,255,.18)}
-#place{font-size:29px;font-weight:600;letter-spacing:-.3px;margin:3px 0 7px}
-.smallcaps{color:#b6cfff;text-transform:uppercase;letter-spacing:1.3px;font-size:12px;font-weight:600}
+#place{font-size:29px;font-weight:500;letter-spacing:-.3px;margin:3px 0 7px}
+.smallcaps{font-family:"Casa Rajdhani","Casa Space",sans-serif;color:#c9ddff;text-transform:uppercase;letter-spacing:1.6px;font-size:15px;font-weight:600;text-shadow:0 1px 5px rgba(0,0,0,.45)}
 #galleryNav{margin-top:10px}
 #galleryNav button{padding:9px 12px;margin-right:4px;font-size:15px}
 #credit{font-size:13px;line-height:1.35;color:#ddd;margin:8px 0 0}
@@ -53,7 +56,7 @@ a{color:#bfd5ff}
 #photoStatus{font-size:13px;color:#c9d9ff}
 #panels{display:table;table-layout:fixed;width:100%;border-spacing:8px;margin-left:-8px}
 .panel{display:table-cell;vertical-align:top;background:rgba(12,31,91,.91);border:1px solid rgba(255,255,255,.22);padding:15px;border-radius:14px;overflow:hidden}
-.panel h2{font-size:18px;margin:0 0 12px;font-weight:600}
+.panel h2{font-family:"Casa Rajdhani","Casa Space",sans-serif;font-size:22px;letter-spacing:.3px;margin:0 0 10px;font-weight:600}
 .panel .sub{font-size:14px;color:#d2e0ff;line-height:1.45}
 #month{display:table;width:100%;margin-bottom:5px;font-size:14px}
 #month span{display:table-cell;text-align:center;vertical-align:middle}
@@ -75,7 +78,7 @@ a{color:#bfd5ff}
 .link{font-size:14px;padding:9px;font-weight:600;min-height:37px;text-align:center}
 #modal{display:none;position:fixed;z-index:5;top:0;bottom:0;right:0;left:0;background:rgba(0,0,0,.68);padding:30px 15px;overflow:auto}
 .dialog{max-width:560px;margin:35px auto;background:#102760;border:1px solid #5c7dca;border-radius:15px;padding:24px;line-height:1.55}
-.dialog h2{margin:0 0 13px;font-size:25px}.dialog p{margin:8px 0;font-size:17px}.dialog label{display:block;margin:10px 0;cursor:pointer}.dialog input[type=checkbox]{width:23px;height:23px;vertical-align:middle;margin-right:8px}
+.dialog h2{font-family:"Casa Rajdhani","Casa Space",sans-serif;margin:0 0 13px;font-size:30px;font-weight:600}.dialog p{margin:8px 0;font-size:17px}.dialog label{display:block;margin:10px 0;cursor:pointer}.dialog input[type=checkbox]{width:23px;height:23px;vertical-align:middle;margin-right:8px}
 .dialog button{margin-top:10px}.dialog select{width:100%;background:#193a86}
 .dialog a{word-wrap:break-word}
 .night #shade{background:rgba(0,0,0,.79)}
@@ -83,9 +86,9 @@ a{color:#bfd5ff}
 .night .panel{background:rgba(9,21,57,.92)}
 .frame #panels,.frame #forecast,.frame #weatherStatus{display:none}
 .frame #gallery{min-height:55vh;padding-top:35vh}
-.frame #shade{background:rgba(0,0,0,.12)}
+.frame #shade{background:transparent}
 .frame.night #shade{background:rgba(0,0,0,.68)}
-.frame #clock{font-size:75px}
+.frame #clock{font-size:90px}
 #footer{font-size:12px;color:#c4d4f8;margin:5px 0 0}
 @media(max-width:780px){#app{padding:18px}#clock{font-size:80px}#date{font-size:20px}#temp{font-size:42px}#gallery{min-height:270px}#panels{display:block;margin:0}.panel{display:block;width:100%;margin-bottom:10px}.right{width:40%}#calendar td{height:32px}}
 @media(max-width:480px){#clock{font-size:60px;letter-spacing:-1px}#date{font-size:16px}#temp{font-size:35px}#condition{font-size:15px}#gallery{min-height:230px}#place{font-size:22px}.brand{font-size:14px}}

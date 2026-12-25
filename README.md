@@ -11,7 +11,7 @@ Pantalla inteligente cultural, diseñada para el iPad 2 de 2011 (iOS 9). Españo
 - Calendario mensual, pendientes almacenados en el navegador.
 - 22 fotografías de Oaxaca, Chihuahua y Boston, con fichas culturales y créditos.
 - Rotación de imágenes con mezcla aleatoria sin repeticiones dentro de cada ciclo, transiciones suaves, selección de colecciones y modo marco.
-- Interfaz azul rey con tipografía geométrica y números de reloj de estilo minimalista.
+- Interfaz azul rey en paneles y controles, fotografías sin tinte de color, y tipografías locales Space Grotesk y Rajdhani.
 - Colección privada de fotos familiares: importa, nombra y quita fotografías desde el dispositivo.
 - Modo nocturno y calendario de los Boston Red Sox mediante el servicio de estadísticas de MLB.
 
@@ -40,3 +40,10 @@ Importa las fotos desde la aplicación web que vaya a utilizar tu familia (si la
 - Clima: [Open-Meteo](https://open-meteo.com/).
 - Partidos: [MLB](https://www.mlb.com/redsox/schedule).
 - Fotografías: Wikimedia Commons. Los créditos, las licencias y los enlaces a los originales están en las fichas culturales de cada fotografía. Las imágenes se incluyen localmente para evitar solicitudes a servidores de fotografía durante el uso, y se muestran adaptando el encuadre. Consulta [los créditos completos](PHOTOGRAPHY.md).
+
+## Tipografías
+
+- [Space Grotesk](https://github.com/floriankarsten/space-grotesk), licencia SIL Open Font License 1.1 (regular y medium, TTF estático). Consulta [su licencia](fonts/SpaceGrotesk-OFL.txt).
+- [Rajdhani](https://github.com/google/fonts/tree/main/ofl/rajdhani), licencia SIL Open Font License 1.1 (semibold, TTF estático). Consulta [su licencia](fonts/Rajdhani-OFL.txt).
+
+Las fuentes están incluidas localmente, con alternativas del sistema por si el navegador no puede cargarlas.
