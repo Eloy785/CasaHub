@@ -52,13 +52,13 @@ Abre CasaHub desde el icono de la pantalla de inicio del iPad. Fotos familiares 
 - Habilita Mantener sesión en este dispositivo de confianza si quieres que se reconecte al reabrir CasaHub; la contraseña no se conserva. Los tokens se guardan localmente y cualquier script de confianza que compartas en el mismo origen web podría acceder a ellos. Usa una cuenta dedicada y evita alojar código no confiable en ese mismo origen.
 - Pulsa Conectar álbum. La colección Familia en la nube se activa automáticamente; puedes desactivarla en Ajustes o incluirla junto con Oaxaca, Chihuahua, Boston y Familia local.
 
-Para subir, renombrar o borrar fotografías, usa Storage → family-photos desde tu cuenta administrativa de Supabase en el teléfono o la computadora. La lista se actualiza cada dos minutos mientras CasaHub está abierto. También hay un botón Sincronizar ahora. No se almacenan copias permanentes de las fotografías remotas en el dispositivo.
+Para subir, renombrar o borrar fotografías, usa Storage → family-photos desde tu cuenta administrativa de Supabase en el teléfono o la computadora. La lista se actualiza cada dos minutos mientras CasaHub está abierto. También hay un botón Sincronizar ahora. No se almacenan copias permanentes de las fotografías remotas en el dispositivo. CasaHub conserva temporalmente hasta 10 imágenes comprimidas (12 MiB como máximo) en memoria para evitar descargas repetidas; se eliminan las copias de memoria al cerrar sesión o al detectar que se quitaron del álbum.
 
 ## Panel de administración móvil
 
 Abre [CasaHub Admin](https://eloy785.github.io/CasaHub/admin.html) desde el celular o iPad moderno. Inicia sesión con la segunda cuenta autorizada para administrar el álbum. No uses la cuenta de lectura del iPad de casa.
 
-- Elige varias imágenes y, si quieres, asigna un nombre. El panel las convierte a JPEG y reduce su tamaño a un máximo de 350 KB por imagen, con una dimensión máxima de 1280 px. Los originales no cambian; el procesamiento con canvas no conserva los metadatos EXIF de origen.
+- Elige varias imágenes y, si quieres, asigna un nombre. El panel las convierte a JPEG y reduce su tamaño a un máximo de 1.8 MB por imagen, con una dimensión máxima de 2048 px y codificación JPEG de alta calidad. Los originales no cambian; el procesamiento con canvas no conserva los metadatos EXIF de origen.
 - Puedes ver las fotografías privadas y eliminarlas del álbum previa confirmación. Los archivos que ya existían continúan disponibles.
 - Las sesiones del administrador solo viven en memoria y se pierden al recargar o cerrar la pestaña. No se guardan contraseñas ni tokens de administración en el almacenamiento local.
 - Se utiliza la clave publicable; las políticas de Storage identifican por UUID a las cuentas. El administrador tiene SELECT, INSERT y DELETE únicamente en el bucket familiar. La cuenta del iPad mantiene únicamente SELECT. No se conceden permisos a usuarios anónimos ni de sobrescritura.
