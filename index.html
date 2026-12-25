@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#14221c">
+<meta name="apple-mobile-web-app-title" content="CasaHub">
+<link rel="apple-touch-icon" sizes="152x152" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="apple-touch-icon.png">
+
+<title>CasaHub</title>
+<style>
+*{-webkit-box-sizing:border-box;box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Helvetica Neue,Helvetica,Arial,sans-serif;color:#fff;background:#15241e}
+body{font-size:17px}
+#wall{position:fixed;top:0;right:0;bottom:0;left:0;background:#3e5242 center center / cover no-repeat;z-index:0}
+#shade{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(10,22,17,.28);background:linear-gradient(to bottom,rgba(10,22,17,.58),rgba(10,22,17,.08) 45%,rgba(10,22,17,.82));z-index:1;pointer-events:none}
+#app{position:relative;z-index:2;padding:25px 28px 18px;min-height:100vh}
+.top{display:table;width:100%;table-layout:fixed}
+.left,.right{display:table-cell;vertical-align:top}.right{text-align:right;width:36%}
+.brand{font-size:16px;letter-spacing:2px;text-transform:uppercase;font-weight:bold;color:#f3e4bb;margin:0 0 8px}
+#clock{font-size:102px;line-height:.95;font-weight:300;letter-spacing:-5px;font-variant-numeric:tabular-nums;text-shadow:0 2px 12px rgba(0,0,0,.25)}
+#date{font-size:25px;margin-top:11px;line-height:1.3}
+#temp{font-size:54px;font-weight:300;line-height:1.05}
+#condition{font-size:18px;margin-top:5px}
+#forecast{margin-top:10px;font-size:14px;color:#f0ebdf;line-height:1.45}
+#weatherStatus{font-size:12px;color:#e2e2d9;margin-top:5px}
+button,select,input{font:inherit}
+button,select,.link{border:1px solid rgba(255,255,255,.24);background:rgba(19,36,29,.75);color:#fff;border-radius:10px;padding:11px 13px;display:inline-block;text-decoration:none;cursor:pointer;min-height:44px;vertical-align:middle}
+button:active,.link:active{background:#557762}
+button:focus,select:focus,input:focus,a:focus{outline:2px solid #e8d29e;outline-offset:2px}
+#actions{margin-top:17px;white-space:normal}
+#actions button{margin:0 5px 6px 0;font-size:15px}
+#gallery{padding-top:20px;padding-bottom:15px;min-height:225px;position:relative}
+#galleryInfo{display:inline-block;background:rgba(13,30,22,.76);padding:15px 20px;border-radius:12px;max-width:88%;border:1px solid rgba(255,255,255,.18)}
+#place{font-size:29px;font-weight:500;margin:3px 0 7px}
+.smallcaps{color:#e5d09a;text-transform:uppercase;letter-spacing:1.3px;font-size:12px;font-weight:600}
+#galleryNav{margin-top:10px}
+#galleryNav button{padding:9px 12px;margin-right:4px;font-size:15px}
+#credit{font-size:13px;line-height:1.35;color:#ddd;margin:8px 0 0}
+a{color:#f3e4b9}
+#photoStatus{font-size:13px;color:#f8dfaa}
+#panels{display:table;table-layout:fixed;width:100%;border-spacing:8px;margin-left:-8px}
+.panel{display:table-cell;vertical-align:top;background:rgba(13,29,23,.85);border:1px solid rgba(255,255,255,.22);padding:15px;border-radius:14px;overflow:hidden}
+.panel h2{font-size:18px;margin:0 0 12px;font-weight:600}
+.panel .sub{font-size:14px;color:#d4dfd4;line-height:1.45}
+#month{display:table;width:100%;margin-bottom:5px;font-size:14px}
+#month span{display:table-cell;text-align:center;vertical-align:middle}
+#month button{padding:5px 10px;min-height:32px}
+#calendar{width:100%;border-collapse:separate;border-spacing:1px;table-layout:fixed;text-align:center;font-size:14px}
+#calendar th{font-size:12px;color:#c4d0c7;font-weight:400;padding:2px}
+#calendar td{height:26px;border-radius:6px}
+#calendar td.today{background:#e1d0a0;color:#16261e;font-weight:700}
+#todoForm{display:table;width:100%;margin-bottom:8px}
+#todoInput{display:table-cell;width:100%;min-width:0;border-radius:8px;border:1px solid #66796b;background:#273f33;padding:9px;color:white;font-size:16px}
+#todoForm button{display:table-cell;white-space:nowrap;font-size:17px;padding:7px 10px;min-height:40px}
+#todos{max-height:143px;overflow:auto;list-style:none;margin:0;padding:0}
+#todos li{padding:7px 0;border-bottom:1px solid rgba(255,255,255,.12);display:table;width:100%;table-layout:fixed}
+#todos li span{display:table-cell;vertical-align:middle;word-wrap:break-word;font-size:15px;padding:0 6px}
+#todos li button{display:table-cell;font-size:15px;padding:4px;min-height:34px;width:32px}
+.done{text-decoration:line-through;color:#a5b2a8}
+#sports{line-height:1.45;font-size:15px;min-height:86px;word-wrap:break-word}
+#sports p{margin:5px 0 10px}
+.link{font-size:14px;padding:9px;font-weight:600;min-height:37px;text-align:center}
+#modal{display:none;position:fixed;z-index:4;top:0;bottom:0;right:0;left:0;background:rgba(0,0,0,.68);padding:30px 15px;overflow:auto}
+.dialog{max-width:560px;margin:35px auto;background:#1a2d23;border:1px solid #829488;border-radius:15px;padding:24px;line-height:1.55}
+.dialog h2{margin:0 0 13px;font-size:25px}.dialog p{margin:8px 0;font-size:17px}.dialog label{display:block;margin:10px 0;cursor:pointer}.dialog input[type=checkbox]{width:23px;height:23px;vertical-align:middle;margin-right:8px}
+.dialog button{margin-top:10px}.dialog select{width:100%;background:#2a4535}
+.dialog a{word-wrap:break-word}
+.night #shade{background:rgba(0,0,0,.79)}
+.night #app{color:#c9c9b9}
+.night .panel{background:rgba(14,23,18,.88)}
+.frame #panels,.frame #forecast,.frame #weatherStatus{display:none}
+.frame #gallery{min-height:55vh;padding-top:35vh}
+.frame #shade{background:rgba(0,0,0,.12)}
+.frame.night #shade{background:rgba(0,0,0,.68)}
+.frame #clock{font-size:75px}
+#footer{font-size:12px;color:#d4dace;margin:5px 0 0}
+@media(max-width:780px){#app{padding:18px}#clock{font-size:80px}#date{font-size:20px}#temp{font-size:42px}#gallery{min-height:270px}#panels{display:block;margin:0}.panel{display:block;width:100%;margin-bottom:10px}.right{width:40%}#calendar td{height:32px}}
+@media(max-width:480px){#clock{font-size:60px;letter-spacing:-3px}#date{font-size:16px}#temp{font-size:35px}#condition{font-size:15px}#gallery{min-height:230px}#place{font-size:22px}.brand{font-size:14px}}
+</style>
+</head>
+<body>
+<div id="wall" aria-hidden="true"></div><div id="shade" aria-hidden="true"></div>
+<main id="app">
+<div class="top">
+<div class="left"><div class="brand">CasaHub · Oaxaca</div><div id="clock">--:--</div><div id="date">Cargando fecha…</div></div>
+<div class="right"><div class="smallcaps">Oaxaca de Juárez</div><div id="temp">--°</div><div id="condition">Consultando clima…</div><div id="forecast"></div><div id="weatherStatus">Open-Meteo</div></div>
+</div>
+<div id="actions">
+<button id="frameBtn">Modo marco</button><button id="nightBtn">Modo noche</button><button id="settingsBtn">Ajustes</button>
+</div>
+<section id="gallery" aria-label="Galería cultural">
+<div id="galleryInfo"><div class="smallcaps" id="region">Oaxaca</div><h1 id="place">Monte Albán</h1><button id="detailBtn">Conocer el lugar</button><div id="credit"></div><div id="photoStatus"></div></div>
+<div id="galleryNav"><button id="prevPhoto" aria-label="Fotografía anterior">‹ Anterior</button><button id="pauseBtn">Pausar</button><button id="nextPhoto" aria-label="Siguiente fotografía">Siguiente ›</button></div>
+</section>
+<section id="panels">
+<div class="panel">
+<h2>Calendario</h2>
+<div id="month"><button id="prevMonth" aria-label="Mes anterior">‹</button><span id="monthName"></span><button id="nextMonth" aria-label="Mes siguiente">›</button></div>
+<table id="calendar" aria-label="Calendario mensual"></table>
+</div>
+<div class="panel">
+<h2>Pendientes</h2>
+<form id="todoForm"><input id="todoInput" type="text" maxlength="120" placeholder="Agregar pendiente" aria-label="Nuevo pendiente"><button type="submit">+</button></form>
+<div class="sub" id="todoStatus">Se guardan en este dispositivo.</div>
+<ul id="todos"></ul>
+</div>
+<div class="panel">
+<h2>Boston Red Sox</h2>
+<div id="sports" class="sub">Consultando calendario de partidos…</div>
+<a class="link" href="https://www.mlb.com/redsox/schedule" target="_blank" rel="noopener">Calendario oficial</a>
+</div>
+</section>
+<p id="footer">CasaHub · Una ventana al patrimonio y a tus lugares favoritos.</p>
+</main>
+<div id="modal" role="dialog" aria-modal="true"><div class="dialog">
+<div id="settings" style="display:none">
+<h2>Personalizar CasaHub</h2>
+<p>Elige qué colecciones mostrar.</p>
+<label><input type="checkbox" id="oaxaca" checked>Oaxaca</label>
+<label><input type="checkbox" id="chihuahua" checked>Chihuahua</label>
+<label><input type="checkbox" id="boston" checked>Boston</label>
+<p>Tiempo entre fotografías</p>
+<select id="interval"><option value="30">30 segundos</option><option value="60">1 minuto</option><option value="300">5 minutos</option><option value="600">10 minutos</option></select>
+<p id="settingStatus"></p>
+<button id="saveSettings">Guardar ajustes</button>
+</div>
+<div id="details" style="display:none"><div class="smallcaps" id="detailRegion"></div><h2 id="detailTitle"></h2><p id="description"></p><p id="detailCredit"></p><a id="sourceLink" href="#" target="_blank" rel="noopener">Fuente y fotografía original</a> · <a id="licenseLink" href="#" target="_blank" rel="noopener">Licencia</a><br><button id="closeDetails">Volver</button></div>
+</div></div>
+<script>
+(function(){
+"use strict";
+var photos=[
+{region:"Oaxaca",title:"Monte Albán",description:"La Gran Plaza, las plataformas y los patios de esta antigua ciudad zapoteca forman un paisaje monumental sobre las montañas del valle de Oaxaca.",file:"Panoramica_Monte_Alban.JPG",url:"photos/monte-alban.jpg",author:"DavidConFran",license:"by-sa/3.0"},
+{region:"Oaxaca",title:"Mitla",description:"El Palacio de las Columnas es reconocido por los mosaicos de piedra y las grecas geométricas que decoran sus muros.",file:"Mitla,_Group_of_the_Columns,_Palace_of_Columns_(20064199284).jpg",url:"photos/mitla.jpg",author:"Arian Zwegers",license:"by/2.0"},
+{region:"Oaxaca",title:"Santo Domingo de Guzmán",description:"La fachada del templo de Santo Domingo es una de las imágenes arquitectónicas más reconocibles de Oaxaca de Juárez.",file:"Templo_de_Santo_Domingo,_Oaxaca.png",url:"photos/santo-domingo.jpg",author:"FatimaEsperanza",license:"by-sa/4.0"},
+{region:"Oaxaca",title:"Centro Histórico",description:"Las calles del centro de Oaxaca reúnen arquitectura histórica, fachadas de colores y tradiciones que siguen formando parte de la vida cotidiana.",file:"Oaxaca_de_Juárez,_26.jpg",url:"photos/centro-oaxaca.jpg",author:"LBM1948",license:"by-sa/4.0"},
+{region:"Chihuahua",title:"Paquimé",description:"En Casas Grandes se conserva un conjunto arqueológico conocido por sus construcciones de tierra y su arquitectura prehispánica.",file:"Paquimé_(ruinas)_(3451489543).jpg",url:"photos/paquime.jpg",author:"Iker Merodio",license:"by/2.0"},
+{region:"Chihuahua",title:"Cuarenta Casas",description:"En la Sierra Madre Occidental, este conjunto arqueológico destaca por las antiguas viviendas construidas en abrigos rocosos.",file:"40Casas.jpg",url:"photos/cuarenta-casas.jpg",author:"HJPD",license:"by-sa/3.0"},
+{region:"Chihuahua",title:"Quinta Gameros",description:"Esta casa histórica de la ciudad de Chihuahua alberga actualmente un centro cultural universitario.",file:"Centro_Cultural_Univesitario_Quinta_Gameros.jpg",url:"photos/quinta-gameros.jpg",author:"Otzeduardo",license:"by-sa/4.0"},
+{region:"Boston",title:"Beacon Hill · Acorn Street",description:"La calle empedrada de Acorn Street es una vista clásica de este barrio histórico de Boston.",file:"Acorn_Street,_Beacon_Hill,_Boston.jpg",url:"photos/beacon-hill.jpg",author:"R Boed",license:"by/2.0"},
+{region:"Boston",title:"Trinity Church · Copley Square",description:"El templo y la arquitectura moderna que lo rodea crean uno de los contrastes urbanos más llamativos de Copley Square.",file:"Trinity_Church_and_skyline_from_Copley_Square.jpg",url:"photos/trinity-church.jpg",author:"Jason Zhang",license:"by-sa/3.0"},
+{region:"Boston",title:"Fenway Park",description:"La casa de los Boston Red Sox es un lugar emblemático del béisbol y un símbolo de la ciudad. Esta fotografía muestra su exterior en 2001.",file:"Fenway_Park_exterior_2001.jpg",url:"photos/fenway-park.jpg",author:"Michael Barera",license:"by-sa/4.0"}
+];
+var months=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],days=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+function el(id){return document.getElementById(id)}
+function text(id,value){el(id).textContent=value}
+function save(key,value){try{localStorage.setItem("casahub-"+key,JSON.stringify(value));return true}catch(e){return false}}
+function load(key,fallback){try{var val=localStorage.getItem("casahub-"+key);return val===null?fallback:JSON.parse(val)}catch(e){return fallback}}
+function pad(n){return n<10?"0"+n:String(n)}
+function oaxacaDate(){return new Date(new Date().getTime()-6*60*60*1000)}
+function dateKey(d){return d.getUTCFullYear()+"-"+pad(d.getUTCMonth()+1)+"-"+pad(d.getUTCDate())}
+function titlecase(t){return t.charAt(0).toUpperCase()+t.slice(1)}
+function utcDay(d,amount){return new Date(d.getTime()+amount*86400000)}
+var current=oaxacaDate(),viewMonth=current.getUTCMonth(),viewYear=current.getUTCFullYear(),lastDate="";
+function clock(){var d=oaxacaDate();text("clock",pad(d.getUTCHours())+":"+pad(d.getUTCMinutes()));text("date",titlecase(days[d.getUTCDay()])+", "+d.getUTCDate()+" de "+months[d.getUTCMonth()]);if(lastDate!==dateKey(d)){if(lastDate!==""&&viewMonth===current.getUTCMonth()&&viewYear===current.getUTCFullYear()){viewMonth=d.getUTCMonth();viewYear=d.getUTCFullYear()}current=d;lastDate=dateKey(d);calendar()}}
+function calendar(){var first=new Date(Date.UTC(viewYear,viewMonth,1)),end=new Date(Date.UTC(viewYear,viewMonth+1,0)),html="<thead><tr><th>L</th><th>M</th><th>M</th><th>J</th><th>V</th><th>S</th><th>D</th></tr></thead><tbody><tr>",offset=(first.getUTCDay()+6)%7,total=end.getUTCDate(),i;for(i=0;i<offset;i++)html+="<td></td>";for(i=1;i<=total;i++){if(i>1&&(offset+i-1)%7===0)html+="</tr><tr>";var isToday=i===current.getUTCDate()&&viewMonth===current.getUTCMonth()&&viewYear===current.getUTCFullYear();html+="<td"+(isToday?' class="today"':"")+">"+i+"</td>"}for(i=(offset+total)%7;i!==0&&i<7;i++)html+="<td></td>";el("calendar").innerHTML=html+"</tr></tbody>";text("monthName",titlecase(months[viewMonth])+" "+viewYear)}
+function moveMonth(x){var d=new Date(Date.UTC(viewYear,viewMonth+x,1));viewMonth=d.getUTCMonth();viewYear=d.getUTCFullYear();calendar()}
+el("prevMonth").onclick=function(){moveMonth(-1)};el("nextMonth").onclick=function(){moveMonth(1)};
+var pref=load("settings",{regions:["Oaxaca","Chihuahua","Boston"],interval:60}),available=[],index=0,paused=false,photoTimer=null,photoSeq=0,frame=false,night=false;
+if(!pref.regions||!pref.regions.length)pref.regions=["Oaxaca","Chihuahua","Boston"];
+if([30,60,300,600].indexOf(Number(pref.interval))<0)pref.interval=60;
+function filtered(){available=photos.filter(function(p){return pref.regions.indexOf(p.region)>=0});if(!available.length)available=photos.slice();index=0}
+function source(p){return "https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(p.file)}
+function license(p){return "https://creativecommons.org/licenses/"+p.license+"/"}
+function credit(p){return p.author+" · CC "+p.license.replace("by-sa","BY-SA").replace("by","BY").replace("/"," ")}
+function showPhoto(){var p=available[index],seq=++photoSeq,im=new Image();text("region",p.region);text("place",p.title);text("credit",credit(p)+" · Wikimedia Commons");text("photoStatus","Cargando fotografía…");el("wall").style.backgroundImage="none";im.onload=function(){if(seq===photoSeq){el("wall").style.backgroundImage='url("'+p.url+'")';text("photoStatus","")}};im.onerror=function(){if(seq===photoSeq)text("photoStatus","No se pudo cargar la foto. Disponible en la ficha del lugar.")};im.src=p.url}
+function rotate(x){index=(index+x+available.length)%available.length;showPhoto()}
+function restartTimer(){if(photoTimer)clearInterval(photoTimer);photoTimer=null;if(!paused)photoTimer=setInterval(function(){rotate(1)},Number(pref.interval)*1000)}
+el("prevPhoto").onclick=function(){rotate(-1);restartTimer()};el("nextPhoto").onclick=function(){rotate(1);restartTimer()};
+el("pauseBtn").onclick=function(){paused=!paused;text("pauseBtn",paused?"Continuar":"Pausar");restartTimer()};
+function theme(){document.body.className=(frame?"frame ":"")+(night?"night":"");text("frameBtn",frame?"Ver paneles":"Modo marco");text("nightBtn",night?"Modo día":"Modo noche")}
+el("frameBtn").onclick=function(){frame=!frame;theme()};el("nightBtn").onclick=function(){night=!night;theme()};
+function openModal(which){el("modal").style.display="block";el("settings").style.display=which==="settings"?"block":"none";el("details").style.display=which==="details"?"block":"none"}
+function closeModal(){el("modal").style.display="none"}
+el("settingsBtn").onclick=function(){el("oaxaca").checked=pref.regions.indexOf("Oaxaca")>=0;el("chihuahua").checked=pref.regions.indexOf("Chihuahua")>=0;el("boston").checked=pref.regions.indexOf("Boston")>=0;el("interval").value=String(pref.interval);text("settingStatus","");openModal("settings")};
+el("saveSettings").onclick=function(){var r=[];if(el("oaxaca").checked)r.push("Oaxaca");if(el("chihuahua").checked)r.push("Chihuahua");if(el("boston").checked)r.push("Boston");if(!r.length){text("settingStatus","Selecciona al menos una colección.");return}pref={regions:r,interval:Number(el("interval").value)};save("settings",pref);filtered();showPhoto();restartTimer();closeModal()};
+el("detailBtn").onclick=function(){var p=available[index];text("detailRegion",p.region);text("detailTitle",p.title);text("description",p.description);text("detailCredit","Fotografía: "+credit(p)+" (copia redimensionada; el encuadre se ajusta a la pantalla).");el("sourceLink").href=source(p);el("licenseLink").href=license(p);openModal("details")};
+el("closeDetails").onclick=closeModal;el("modal").onclick=function(e){if(e.target===el("modal"))closeModal()};
+var todos=load("todos",[]);if(!Array.isArray(todos))todos=[];
+function updateTodos(){if(!save("todos",todos))text("todoStatus","No se pueden guardar cambios fuera de esta sesión.");renderTodos()}
+function todoButton(label,aria,fn){var b=document.createElement("button");b.type="button";b.textContent=label;b.setAttribute("aria-label",aria);b.onclick=fn;return b}
+function renderTodos(){var list=el("todos");list.innerHTML="";todos.forEach(function(t,i){var item=document.createElement("li"),s=document.createElement("span");s.textContent=t.text;if(t.done)s.className="done";item.appendChild(todoButton(t.done?"✓":"○",t.done?"Marcar pendiente":"Completar pendiente",function(){todos[i].done=!todos[i].done;updateTodos()}));item.appendChild(s);item.appendChild(todoButton("×","Eliminar pendiente",function(){todos.splice(i,1);updateTodos()}));list.appendChild(item)});if(!todos.length){var item=document.createElement("li");item.textContent="No hay pendientes.";list.appendChild(item)}}
+el("todoForm").onsubmit=function(e){e.preventDefault();var value=el("todoInput").value.trim();if(value){todos.push({text:value,done:false});el("todoInput").value="";updateTodos()}};
+function request(url,ok,fail){var xhr=new XMLHttpRequest();try{xhr.open("GET",url,true);xhr.timeout=15000;xhr.onload=function(){if(xhr.status>=200&&xhr.status<300){try{ok(JSON.parse(xhr.responseText))}catch(e){fail()}}else fail()};xhr.onerror=fail;xhr.ontimeout=fail;xhr.send()}catch(e){fail()}}
+function weatherCode(code){if(code===0)return"Despejado";if(code<=2)return"Parcialmente nublado";if(code===3)return"Nublado";if(code===45||code===48)return"Niebla";if(code>=95)return"Tormenta";if(code>=71&&code<=77)return"Nieve";if(code>=51)return"Lluvia";return"Condiciones variables"}
+function weather(){request("https://api.open-meteo.com/v1/forecast?latitude=17.0732&longitude=-96.7266&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=America%2FMexico_City&forecast_days=4",function(data){if(!data.current||!data.daily)throw Error("data");text("temp",Math.round(data.current.temperature_2m)+"°C");text("condition",weatherCode(data.current.weather_code));var forecast=[];for(var i=1;i<data.daily.time.length;i++){var y=data.daily.time[i].split("-"),d=new Date(Date.UTC(+y[0],+y[1]-1,+y[2]));forecast.push(titlecase(days[d.getUTCDay()].slice(0,3))+" "+Math.round(data.daily.temperature_2m_max[i])+"°/"+Math.round(data.daily.temperature_2m_min[i])+"°")}text("forecast",forecast.join(" · "));text("weatherStatus","Open-Meteo · Actualizado "+pad(oaxacaDate().getUTCHours())+":"+pad(oaxacaDate().getUTCMinutes()))},function(){text("weatherStatus","Clima sin conexión · Se volverá a intentar");if(el("temp").textContent==="--°")text("condition","Clima no disponible")})}
+function sports(){var d=oaxacaDate(),url="https://statsapi.mlb.com/api/v1/schedule?sportId=1&teamId=111&startDate="+dateKey(utcDay(d,-120))+"&endDate="+dateKey(utcDay(d,120));request(url,function(data){var games=[],past=null,next=null;for(var i=0;i<(data.dates||[]).length;i++)games=games.concat(data.dates[i].games||[]);games.sort(function(a,b){return a.gameDate.localeCompare(b.gameDate)});var now=new Date().toISOString();for(i=0;i<games.length;i++){var g=games[i];if(g.status.abstractGameState==="Final")past=g;else if(g.gameDate>=now&&g.status.abstractGameState==="Preview"&&!next)next=g}var s=el("sports");s.innerHTML="";function add(label,content){var p=document.createElement("p"),b=document.createElement("strong");b.textContent=label+" ";p.appendChild(b);p.appendChild(document.createTextNode(content));s.appendChild(p)}if(past)add("Último:",past.teams.away.team.name+" "+past.teams.away.score+" – "+past.teams.home.score+" "+past.teams.home.team.name);if(next)add("Próximo:",next.officialDate+" · "+next.teams.away.team.name+" vs. "+next.teams.home.team.name);if(!past&&!next)s.textContent="Sin partidos disponibles en este periodo."},function(){text("sports","No se pudieron consultar los partidos. Puedes abrir el calendario oficial.")})}
+filtered();showPhoto();restartTimer();clock();setInterval(clock,1000);renderTodos();weather();setInterval(weather,15*60*1000);sports();setInterval(sports,60*60*1000);
+})();
+</script>
+</body></html>
