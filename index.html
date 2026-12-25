@@ -29,6 +29,14 @@ body{font-size:17px}
 #weatherStatus{font-size:12px;color:#e2e2d9;margin-top:5px}
 button,select,input{font:inherit}
 button,select,.link{border:1px solid rgba(255,255,255,.24);background:rgba(19,36,29,.75);color:#fff;border-radius:10px;padding:11px 13px;display:inline-block;text-decoration:none;cursor:pointer;min-height:44px;vertical-align:middle}
+#familyInput{display:block;width:100%;padding:12px 6px;background:#273f33;border:1px solid #66796b;border-radius:8px;color:#fff;min-height:48px;font-size:15px}
+#familyList{list-style:none;margin:12px 0;padding:0;max-height:340px;overflow:auto;-webkit-overflow-scrolling:touch}
+#familyList li{display:table;width:100%;table-layout:fixed;border-bottom:1px solid rgba(255,255,255,.15);padding:9px 0}
+#familyList img{display:table-cell;width:66px;height:54px;max-width:100%;object-fit:cover;vertical-align:middle;border-radius:6px}
+#familyList .family-name{display:table-cell;width:100%;padding:0 8px;vertical-align:middle}
+#familyList .family-name input{width:100%;font-size:16px;padding:10px;background:#273f33;border:1px solid #66796b;color:#fff;border-radius:8px}
+#familyList .family-remove{display:table-cell;width:76px;vertical-align:middle;padding:6px;font-size:14px;margin:0}
+#familyStatus{font-size:15px;color:#f3e4b9;min-height:24px}
 button:active,.link:active{background:#557762}
 button:focus,select:focus,input:focus,a:focus{outline:2px solid #e8d29e;outline-offset:2px}
 #actions{margin-top:17px;white-space:normal}
@@ -90,7 +98,7 @@ a{color:#f3e4b9}
 <div class="right"><div class="smallcaps">Oaxaca de Juárez</div><div id="temp">--°</div><div id="condition">Consultando clima…</div><div id="forecast"></div><div id="weatherStatus">Open-Meteo</div></div>
 </div>
 <div id="actions">
-<button id="frameBtn">Modo marco</button><button id="nightBtn">Modo noche</button><button id="settingsBtn">Ajustes</button>
+<button id="frameBtn">Modo marco</button><button id="nightBtn">Modo noche</button><button id="settingsBtn">Ajustes</button><button id="familyBtn">Fotos familiares</button>
 </div>
 <section id="gallery" aria-label="Galería cultural">
 <div id="galleryInfo"><div class="smallcaps" id="region">Oaxaca</div><h1 id="place">Monte Albán</h1><button id="detailBtn">Conocer el lugar</button><div id="credit"></div><div id="photoStatus"></div></div>
@@ -123,27 +131,228 @@ a{color:#f3e4b9}
 <label><input type="checkbox" id="oaxaca" checked>Oaxaca</label>
 <label><input type="checkbox" id="chihuahua" checked>Chihuahua</label>
 <label><input type="checkbox" id="boston" checked>Boston</label>
+<label><input type="checkbox" id="familyRegion">Familia <span id="familyRegionCount"></span></label>
+<label><input type="checkbox" id="randomOrder" checked>Orden aleatorio sin repeticiones por ciclo</label>
 <p>Tiempo entre fotografías</p>
 <select id="interval"><option value="30">30 segundos</option><option value="60">1 minuto</option><option value="300">5 minutos</option><option value="600">10 minutos</option></select>
 <p id="settingStatus"></p>
 <button id="saveSettings">Guardar ajustes</button>
 </div>
-<div id="details" style="display:none"><div class="smallcaps" id="detailRegion"></div><h2 id="detailTitle"></h2><p id="description"></p><p id="detailCredit"></p><a id="sourceLink" href="#" target="_blank" rel="noopener">Fuente y fotografía original</a> · <a id="licenseLink" href="#" target="_blank" rel="noopener">Licencia</a><br><button id="closeDetails">Volver</button></div>
+<div id="familySettings" style="display:none">
+<h2>Fotos familiares</h2>
+<p>Agrega imágenes de tu fototeca. CasaHub las guarda únicamente en este navegador, no en GitHub ni en el servidor.</p>
+<label for="familyInput" class="smallcaps">Añadir fotografías</label>
+<input id="familyInput" type="file" accept="image/*" multiple>
+<p id="familyStatus" aria-live="polite"></p>
+<p id="familyCount"></p>
+<ul id="familyList"></ul>
+<p>Las fotografías se reducen de tamaño para cuidar el espacio del iPad. Conserva las originales en tu fototeca.</p>
+<button id="closeFamily">Volver</button>
+</div>
+<div id="details" style="display:none"><div class="smallcaps" id="detailRegion"></div><h2 id="detailTitle"></h2><p id="description"></p><p id="detailCredit"></p><div id="externalLinks"><a id="sourceLink" href="#" target="_blank" rel="noopener">Fuente y fotografía original</a> · <a id="licenseLink" href="#" target="_blank" rel="noopener">Licencia</a></div><button id="closeDetails">Volver</button></div>
 </div></div>
 <script>
 (function(){
 "use strict";
 var photos=[
-{region:"Oaxaca",title:"Monte Albán",description:"La Gran Plaza, las plataformas y los patios de esta antigua ciudad zapoteca forman un paisaje monumental sobre las montañas del valle de Oaxaca.",file:"Panoramica_Monte_Alban.JPG",url:"photos/monte-alban.jpg",author:"DavidConFran",license:"by-sa/3.0"},
-{region:"Oaxaca",title:"Mitla",description:"El Palacio de las Columnas es reconocido por los mosaicos de piedra y las grecas geométricas que decoran sus muros.",file:"Mitla,_Group_of_the_Columns,_Palace_of_Columns_(20064199284).jpg",url:"photos/mitla.jpg",author:"Arian Zwegers",license:"by/2.0"},
-{region:"Oaxaca",title:"Santo Domingo de Guzmán",description:"La fachada del templo de Santo Domingo es una de las imágenes arquitectónicas más reconocibles de Oaxaca de Juárez.",file:"Templo_de_Santo_Domingo,_Oaxaca.png",url:"photos/santo-domingo.jpg",author:"FatimaEsperanza",license:"by-sa/4.0"},
-{region:"Oaxaca",title:"Centro Histórico",description:"Las calles del centro de Oaxaca reúnen arquitectura histórica, fachadas de colores y tradiciones que siguen formando parte de la vida cotidiana.",file:"Oaxaca_de_Juárez,_26.jpg",url:"photos/centro-oaxaca.jpg",author:"LBM1948",license:"by-sa/4.0"},
-{region:"Chihuahua",title:"Paquimé",description:"En Casas Grandes se conserva un conjunto arqueológico conocido por sus construcciones de tierra y su arquitectura prehispánica.",file:"Paquimé_(ruinas)_(3451489543).jpg",url:"photos/paquime.jpg",author:"Iker Merodio",license:"by/2.0"},
-{region:"Chihuahua",title:"Cuarenta Casas",description:"En la Sierra Madre Occidental, este conjunto arqueológico destaca por las antiguas viviendas construidas en abrigos rocosos.",file:"40Casas.jpg",url:"photos/cuarenta-casas.jpg",author:"HJPD",license:"by-sa/3.0"},
-{region:"Chihuahua",title:"Quinta Gameros",description:"Esta casa histórica de la ciudad de Chihuahua alberga actualmente un centro cultural universitario.",file:"Centro_Cultural_Univesitario_Quinta_Gameros.jpg",url:"photos/quinta-gameros.jpg",author:"Otzeduardo",license:"by-sa/4.0"},
-{region:"Boston",title:"Beacon Hill · Acorn Street",description:"La calle empedrada de Acorn Street es una vista clásica de este barrio histórico de Boston.",file:"Acorn_Street,_Beacon_Hill,_Boston.jpg",url:"photos/beacon-hill.jpg",author:"R Boed",license:"by/2.0"},
-{region:"Boston",title:"Trinity Church · Copley Square",description:"El templo y la arquitectura moderna que lo rodea crean uno de los contrastes urbanos más llamativos de Copley Square.",file:"Trinity_Church_and_skyline_from_Copley_Square.jpg",url:"photos/trinity-church.jpg",author:"Jason Zhang",license:"by-sa/3.0"},
-{region:"Boston",title:"Fenway Park",description:"La casa de los Boston Red Sox es un lugar emblemático del béisbol y un símbolo de la ciudad. Esta fotografía muestra su exterior en 2001.",file:"Fenway_Park_exterior_2001.jpg",url:"photos/fenway-park.jpg",author:"Michael Barera",license:"by-sa/4.0"}
+  {
+    "region": "Oaxaca",
+    "title": "Monte Albán",
+    "description": "La Gran Plaza, las plataformas y los patios de esta antigua ciudad zapoteca forman un paisaje monumental sobre las montañas del valle de Oaxaca.",
+    "file": "Panoramica_Monte_Alban.JPG",
+    "url": "photos/monte-alban.jpg",
+    "author": "DavidConFran",
+    "license": "by-sa/3.0"
+  },
+  {
+    "region": "Oaxaca",
+    "title": "Mitla",
+    "description": "El Palacio de las Columnas es reconocido por los mosaicos de piedra y las grecas geométricas que decoran sus muros.",
+    "file": "Mitla,_Group_of_the_Columns,_Palace_of_Columns_(20064199284).jpg",
+    "url": "photos/mitla.jpg",
+    "author": "Arian Zwegers",
+    "license": "by/2.0"
+  },
+  {
+    "region": "Oaxaca",
+    "title": "Santo Domingo de Guzmán",
+    "description": "La fachada del templo de Santo Domingo es una de las imágenes arquitectónicas más reconocibles de Oaxaca de Juárez.",
+    "file": "Templo_de_Santo_Domingo,_Oaxaca.png",
+    "url": "photos/santo-domingo.jpg",
+    "author": "FatimaEsperanza",
+    "license": "by-sa/4.0"
+  },
+  {
+    "region": "Oaxaca",
+    "title": "Centro Histórico",
+    "description": "Las calles del centro de Oaxaca reúnen arquitectura histórica, fachadas de colores y tradiciones que siguen formando parte de la vida cotidiana.",
+    "file": "Oaxaca_de_Juárez,_26.jpg",
+    "url": "photos/centro-oaxaca.jpg",
+    "author": "LBM1948",
+    "license": "by-sa/4.0"
+  },
+  {
+    "region": "Chihuahua",
+    "title": "Paquimé",
+    "description": "En Casas Grandes se conserva un conjunto arqueológico conocido por sus construcciones de tierra y su arquitectura prehispánica.",
+    "file": "Paquimé_(ruinas)_(3451489543).jpg",
+    "url": "photos/paquime.jpg",
+    "author": "Iker Merodio",
+    "license": "by/2.0"
+  },
+  {
+    "region": "Chihuahua",
+    "title": "Cuarenta Casas",
+    "description": "En la Sierra Madre Occidental, este conjunto arqueológico destaca por las antiguas viviendas construidas en abrigos rocosos.",
+    "file": "40Casas.jpg",
+    "url": "photos/cuarenta-casas.jpg",
+    "author": "HJPD",
+    "license": "by-sa/3.0"
+  },
+  {
+    "region": "Chihuahua",
+    "title": "Quinta Gameros",
+    "description": "Esta casa histórica de la ciudad de Chihuahua alberga actualmente un centro cultural universitario.",
+    "file": "Centro_Cultural_Univesitario_Quinta_Gameros.jpg",
+    "url": "photos/quinta-gameros.jpg",
+    "author": "Otzeduardo",
+    "license": "by-sa/4.0"
+  },
+  {
+    "region": "Boston",
+    "title": "Beacon Hill · Acorn Street",
+    "description": "La calle empedrada de Acorn Street es una vista clásica de este barrio histórico de Boston.",
+    "file": "Acorn_Street,_Beacon_Hill,_Boston.jpg",
+    "url": "photos/beacon-hill.jpg",
+    "author": "R Boed",
+    "license": "by/2.0"
+  },
+  {
+    "region": "Boston",
+    "title": "Trinity Church · Copley Square",
+    "description": "El templo y la arquitectura moderna que lo rodea crean uno de los contrastes urbanos más llamativos de Copley Square.",
+    "file": "Trinity_Church_and_skyline_from_Copley_Square.jpg",
+    "url": "photos/trinity-church.jpg",
+    "author": "Jason Zhang",
+    "license": "by-sa/3.0"
+  },
+  {
+    "region": "Boston",
+    "title": "Fenway Park",
+    "description": "La casa de los Boston Red Sox es un lugar emblemático del béisbol y un símbolo de la ciudad. Esta fotografía muestra su exterior en 2001.",
+    "file": "Fenway_Park_exterior_2001.jpg",
+    "url": "photos/fenway-park.jpg",
+    "author": "Michael Barera",
+    "license": "by-sa/4.0"
+  },
+  {
+    "region": "Oaxaca",
+    "title": "Yagul",
+    "description": "Conjunto arqueológico del valle de Tlacolula, rodeado por el paisaje de los Valles Centrales de Oaxaca.",
+    "file": "Zona_Arqueológica_de_Yagul.jpg",
+    "url": "photos/yagul.jpg",
+    "author": "México en Fotos",
+    "license": "by-sa/2.0"
+  },
+  {
+    "region": "Oaxaca",
+    "title": "Dainzú",
+    "description": "Zona arqueológica del valle de Oaxaca, con plataformas y arquitectura prehispánica.",
+    "file": "Paisaje_zona_arqueologia.JPG",
+    "url": "photos/dainzu.jpg",
+    "author": "Lsalgador82",
+    "license": "by-sa/3.0"
+  },
+  {
+    "region": "Oaxaca",
+    "title": "Teatro Macedonio Alcalá",
+    "description": "Un teatro histórico inaugurado a principios del siglo XX, en el centro de Oaxaca de Juárez.",
+    "file": "Macedonio_Alcalá_Theater_-_Oaxaca.jpg",
+    "url": "photos/teatro-alcala.jpg",
+    "author": "Ulises Estrada",
+    "license": "by/2.0"
+  },
+  {
+    "region": "Oaxaca",
+    "title": "Catedral de Oaxaca",
+    "description": "La fachada de la catedral es un referente del centro histórico de Oaxaca de Juárez.",
+    "file": "FacadeOaxCathedral.jpg",
+    "url": "photos/catedral-oaxaca.jpg",
+    "author": "Thelmadatter",
+    "license": "by-sa/3.0"
+  },
+  {
+    "region": "Chihuahua",
+    "title": "Cueva de la Olla",
+    "description": "Sitio arqueológico de Chihuahua con construcciones prehispánicas en un abrigo rocoso.",
+    "file": "CuevaOlla.jpg",
+    "url": "photos/cueva-olla.jpg",
+    "author": "HJPD",
+    "license": "by-sa/3.0"
+  },
+  {
+    "region": "Chihuahua",
+    "title": "Cueva de las Jarillas",
+    "description": "Antiguas viviendas en abrigos de roca de la región de Cuarenta Casas, en la Sierra Madre Occidental.",
+    "file": "Cueva_de_las_Jarillas.jpg",
+    "url": "photos/cueva-jarillas.jpg",
+    "author": "Luis sierra",
+    "license": "by-sa/3.0"
+  },
+  {
+    "region": "Chihuahua",
+    "title": "Catedral de Chihuahua",
+    "description": "Vista de la fachada de la catedral desde la Plaza de Armas, en el corazón de la ciudad.",
+    "file": "Catedral_de_Chihuahua_-_2013_-_13.JPG",
+    "url": "photos/catedral-chihuahua.jpg",
+    "author": "Juan Pablo Gutiérrez Balderrama",
+    "license": "by-sa/3.0"
+  },
+  {
+    "region": "Chihuahua",
+    "title": "Palacio de Gobierno",
+    "description": "Edificio histórico de la capital chihuahuense que alberga la sede del Poder Ejecutivo estatal.",
+    "file": "Palacio_de_gobierno_de_Chihuahua.jpg",
+    "url": "photos/palacio-chihuahua.jpg",
+    "author": "Charlie MX",
+    "license": "by-sa/4.0"
+  },
+  {
+    "region": "Boston",
+    "title": "Old State House",
+    "description": "Un edificio histórico de Boston en State Street, rodeado por la arquitectura urbana de la ciudad.",
+    "file": "Old_State_House,_State_St,_Boston_(493558)_(11061787426).jpg",
+    "url": "photos/old-state-house.jpg",
+    "author": "Robert Linsdell",
+    "license": "by/2.0"
+  },
+  {
+    "region": "Boston",
+    "title": "Boston Public Library",
+    "description": "El edificio McKim de la biblioteca pública de Boston es una de sus construcciones culturales más reconocibles.",
+    "file": "Boston_Public_Library,_McKim_Building_(11-2019).jpg",
+    "url": "photos/boston-library.jpg",
+    "author": "Lëa-Kim Châteauneuf",
+    "license": "by-sa/4.0"
+  },
+  {
+    "region": "Boston",
+    "title": "Massachusetts State House",
+    "description": "El capitolio estatal de Massachusetts, un punto de referencia en Boston.",
+    "file": "Massachusetts_State_House_Exterior.png",
+    "url": "photos/mass-state-house.jpg",
+    "author": "NateBergin",
+    "license": "by/4.0"
+  },
+  {
+    "region": "Boston",
+    "title": "Fenway Park · Otra vista",
+    "description": "Una fotografía histórica del estadio de los Boston Red Sox, tomada en 2008.",
+    "file": "Fenway_Park_-_Boston,_MA_-_panoramio.jpg",
+    "url": "photos/fenway-view.jpg",
+    "author": "Malarkey83",
+    "license": "by-sa/3.0"
+  }
 ];
 var months=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],days=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
 function el(id){return document.getElementById(id)}
@@ -160,26 +369,39 @@ function clock(){var d=oaxacaDate();text("clock",pad(d.getUTCHours())+":"+pad(d.
 function calendar(){var first=new Date(Date.UTC(viewYear,viewMonth,1)),end=new Date(Date.UTC(viewYear,viewMonth+1,0)),html="<thead><tr><th>L</th><th>M</th><th>M</th><th>J</th><th>V</th><th>S</th><th>D</th></tr></thead><tbody><tr>",offset=(first.getUTCDay()+6)%7,total=end.getUTCDate(),i;for(i=0;i<offset;i++)html+="<td></td>";for(i=1;i<=total;i++){if(i>1&&(offset+i-1)%7===0)html+="</tr><tr>";var isToday=i===current.getUTCDate()&&viewMonth===current.getUTCMonth()&&viewYear===current.getUTCFullYear();html+="<td"+(isToday?' class="today"':"")+">"+i+"</td>"}for(i=(offset+total)%7;i!==0&&i<7;i++)html+="<td></td>";el("calendar").innerHTML=html+"</tr></tbody>";text("monthName",titlecase(months[viewMonth])+" "+viewYear)}
 function moveMonth(x){var d=new Date(Date.UTC(viewYear,viewMonth+x,1));viewMonth=d.getUTCMonth();viewYear=d.getUTCFullYear();calendar()}
 el("prevMonth").onclick=function(){moveMonth(-1)};el("nextMonth").onclick=function(){moveMonth(1)};
-var pref=load("settings",{regions:["Oaxaca","Chihuahua","Boston"],interval:60}),available=[],index=0,paused=false,photoTimer=null,photoSeq=0,frame=false,night=false;
-if(!pref.regions||!pref.regions.length)pref.regions=["Oaxaca","Chihuahua","Boston"];
+var pref=load("settings",{regions:["Oaxaca","Chihuahua","Boston"],interval:60,random:true}),available=[],index=0,paused=false,photoTimer=null,photoSeq=0,frame=false,night=false,modalOpen=false;
+var family=load("family",[]),familyBusy=false,familyMaxCount=30,familyMaxStorage=2000000;
+if(!Array.isArray(family))family=[];
+family=family.filter(function(p){return p&&typeof p.title==="string"&&typeof p.url==="string"&&/^data:image\/jpeg;base64,/.test(p.url)}).map(function(p){return {region:"Familia",title:p.title.slice(0,80),url:p.url,family:true,description:"Un recuerdo personal de la familia."}});
+if(!pref||!Array.isArray(pref.regions)||!pref.regions.length)pref={regions:["Oaxaca","Chihuahua","Boston"],interval:60,random:true};
 if([30,60,300,600].indexOf(Number(pref.interval))<0)pref.interval=60;
-function filtered(){available=photos.filter(function(p){return pref.regions.indexOf(p.region)>=0});if(!available.length)available=photos.slice();index=0}
+if(typeof pref.random!=="boolean")pref.random=true;
+function getPool(){return photos.concat(family).filter(function(p){return pref.regions.indexOf(p.region)>=0})}
+function mix(pool,exclude){var arr=pool.slice(),i,j,t;if(pref.random){for(i=arr.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=arr[i];arr[i]=arr[j];arr[j]=t}if(arr.length>1&&arr[0].url===exclude){j=1+Math.floor(Math.random()*(arr.length-1));t=arr[0];arr[0]=arr[j];arr[j]=t}}return arr}
+function filtered(exclude){var pool=getPool();if(!pool.length){pref.regions=["Oaxaca","Chihuahua","Boston"];save("settings",pref);pool=photos.slice()}available=mix(pool,exclude);index=0}
 function source(p){return "https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(p.file)}
 function license(p){return "https://creativecommons.org/licenses/"+p.license+"/"}
-function credit(p){return p.author+" · CC "+p.license.replace("by-sa","BY-SA").replace("by","BY").replace("/"," ")}
-function showPhoto(){var p=available[index],seq=++photoSeq,im=new Image();text("region",p.region);text("place",p.title);text("credit",credit(p)+" · Wikimedia Commons");text("photoStatus","Cargando fotografía…");el("wall").style.backgroundImage="none";im.onload=function(){if(seq===photoSeq){el("wall").style.backgroundImage='url("'+p.url+'")';text("photoStatus","")}};im.onerror=function(){if(seq===photoSeq)text("photoStatus","No se pudo cargar la foto. Disponible en la ficha del lugar.")};im.src=p.url}
-function rotate(x){index=(index+x+available.length)%available.length;showPhoto()}
-function restartTimer(){if(photoTimer)clearInterval(photoTimer);photoTimer=null;if(!paused)photoTimer=setInterval(function(){rotate(1)},Number(pref.interval)*1000)}
+function credit(p){if(p.family)return "Foto familiar privada";return p.author+" · CC "+p.license.replace("by-sa","BY-SA").replace("by","BY").replace("/"," ")}
+function showPhoto(){var p=available[index],seq=++photoSeq,im=new Image();if(!p)return;text("region",p.region);text("place",p.title);text("credit",p.family?"Guardada en este dispositivo":credit(p)+" · Wikimedia Commons");text("detailBtn",p.family?"Ver recuerdo":"Conocer el lugar");text("photoStatus","Cargando fotografía…");el("wall").style.backgroundImage="none";el("wall").style.backgroundSize=p.family?"contain":"cover";el("wall").style.backgroundColor=p.family?"#15241e":"#3e5242";im.onload=function(){if(seq===photoSeq){el("wall").style.backgroundImage='url("'+p.url+'")';text("photoStatus","")}};im.onerror=function(){if(seq===photoSeq)text("photoStatus","No se pudo cargar la foto.")};im.src=p.url}
+function rotate(x){if(!available.length)return;if(x===1&&index===available.length-1&&pref.random){var last=available[index].url;available=mix(getPool(),last);index=0}else{index=(index+x+available.length)%available.length}showPhoto()}
+function restartTimer(){if(photoTimer)clearInterval(photoTimer);photoTimer=null;if(!paused&&!modalOpen)photoTimer=setInterval(function(){rotate(1)},Number(pref.interval)*1000)}
 el("prevPhoto").onclick=function(){rotate(-1);restartTimer()};el("nextPhoto").onclick=function(){rotate(1);restartTimer()};
 el("pauseBtn").onclick=function(){paused=!paused;text("pauseBtn",paused?"Continuar":"Pausar");restartTimer()};
 function theme(){document.body.className=(frame?"frame ":"")+(night?"night":"");text("frameBtn",frame?"Ver paneles":"Modo marco");text("nightBtn",night?"Modo día":"Modo noche")}
 el("frameBtn").onclick=function(){frame=!frame;theme()};el("nightBtn").onclick=function(){night=!night;theme()};
-function openModal(which){el("modal").style.display="block";el("settings").style.display=which==="settings"?"block":"none";el("details").style.display=which==="details"?"block":"none"}
-function closeModal(){el("modal").style.display="none"}
-el("settingsBtn").onclick=function(){el("oaxaca").checked=pref.regions.indexOf("Oaxaca")>=0;el("chihuahua").checked=pref.regions.indexOf("Chihuahua")>=0;el("boston").checked=pref.regions.indexOf("Boston")>=0;el("interval").value=String(pref.interval);text("settingStatus","");openModal("settings")};
-el("saveSettings").onclick=function(){var r=[];if(el("oaxaca").checked)r.push("Oaxaca");if(el("chihuahua").checked)r.push("Chihuahua");if(el("boston").checked)r.push("Boston");if(!r.length){text("settingStatus","Selecciona al menos una colección.");return}pref={regions:r,interval:Number(el("interval").value)};save("settings",pref);filtered();showPhoto();restartTimer();closeModal()};
-el("detailBtn").onclick=function(){var p=available[index];text("detailRegion",p.region);text("detailTitle",p.title);text("description",p.description);text("detailCredit","Fotografía: "+credit(p)+" (copia redimensionada; el encuadre se ajusta a la pantalla).");el("sourceLink").href=source(p);el("licenseLink").href=license(p);openModal("details")};
-el("closeDetails").onclick=closeModal;el("modal").onclick=function(e){if(e.target===el("modal"))closeModal()};
+function openModal(which){modalOpen=true;restartTimer();el("modal").style.display="block";el("settings").style.display=which==="settings"?"block":"none";el("details").style.display=which==="details"?"block":"none";el("familySettings").style.display=which==="family"?"block":"none"}
+function closeModal(){modalOpen=false;el("modal").style.display="none";restartTimer()}
+el("settingsBtn").onclick=function(){el("oaxaca").checked=pref.regions.indexOf("Oaxaca")>=0;el("chihuahua").checked=pref.regions.indexOf("Chihuahua")>=0;el("boston").checked=pref.regions.indexOf("Boston")>=0;el("familyRegion").checked=pref.regions.indexOf("Familia")>=0;el("familyRegion").disabled=family.length===0;el("randomOrder").checked=pref.random;el("interval").value=String(pref.interval);text("familyRegionCount","("+family.length+")");text("settingStatus","");openModal("settings")};
+el("saveSettings").onclick=function(){var r=[];if(el("oaxaca").checked)r.push("Oaxaca");if(el("chihuahua").checked)r.push("Chihuahua");if(el("boston").checked)r.push("Boston");if(el("familyRegion").checked&&family.length)r.push("Familia");if(!r.length){text("settingStatus","Selecciona al menos una colección.");return}var last=available[index]&&available[index].url;pref={regions:r,interval:Number(el("interval").value),random:el("randomOrder").checked};save("settings",pref);filtered(last);showPhoto();closeModal()};
+el("detailBtn").onclick=function(){var p=available[index];text("detailRegion",p.region);text("detailTitle",p.title);text("description",p.description);text("detailCredit",p.family?"Fotografía privada, almacenada en este dispositivo.":"Fotografía: "+credit(p)+" (copia redimensionada; el encuadre se ajusta a la pantalla).");el("externalLinks").style.display=p.family?"none":"block";if(!p.family){el("sourceLink").href=source(p);el("licenseLink").href=license(p)}openModal("details")};
+el("closeDetails").onclick=closeModal;el("modal").onclick=function(e){if(e.target===el("modal")&&!familyBusy)closeModal()};
+function saveFamily(next){try{if(JSON.stringify(next).length>familyMaxStorage)return false;return save("family",next)}catch(e){return false}}
+function refreshCollection(){var last=available[index]&&available[index].url;if(!family.length&&pref.regions.indexOf("Familia")>=0){pref.regions=pref.regions.filter(function(r){return r!=="Familia"});if(!pref.regions.length)pref.regions=["Oaxaca","Chihuahua","Boston"];save("settings",pref)}filtered(last);showPhoto();restartTimer()}
+function renderFamily(){var list=el("familyList");list.innerHTML="";text("familyCount",family.length+" foto"+(family.length===1?"":"s")+" guardada"+(family.length===1?"":"s")+" · hasta "+familyMaxCount+" (según el espacio disponible)");if(!family.length){var empty=document.createElement("li");empty.textContent="Aún no has añadido fotografías.";list.appendChild(empty);return}family.forEach(function(p,i){var item=document.createElement("li"),im=document.createElement("img"),nameBox=document.createElement("div"),input=document.createElement("input"),del=document.createElement("button");im.src=p.url;im.alt=p.title;nameBox.className="family-name";input.type="text";input.maxLength=80;input.value=p.title;input.setAttribute("aria-label","Nombre de la fotografía");input.disabled=familyBusy;input.onchange=function(){var title=input.value.trim()||"Recuerdo familiar";var next=family.slice();next[i]={region:"Familia",title:title.slice(0,80),url:p.url,family:true,description:p.description};if(saveFamily(next)){family=next;refreshCollection();renderFamily();text("familyStatus","Nombre guardado.")}else{input.value=p.title;text("familyStatus","No se pudo guardar el cambio.")}};nameBox.appendChild(input);del.type="button";del.className="family-remove";del.textContent="Quitar";del.disabled=familyBusy;del.setAttribute("aria-label","Quitar "+p.title);del.onclick=function(){var next=family.slice();next.splice(i,1);if(saveFamily(next)){family=next;refreshCollection();renderFamily();text("familyStatus","Foto quitada de CasaHub.")}else{text("familyStatus","No se pudo quitar la foto.")}};item.appendChild(im);item.appendChild(nameBox);item.appendChild(del);list.appendChild(item)})}
+el("familyBtn").onclick=function(){text("familyStatus","");renderFamily();openModal("family")};
+el("closeFamily").onclick=function(){if(!familyBusy)closeModal()};
+function compactImage(file,ok,fail){if(typeof FileReader==="undefined"){fail("El navegador no permite importar fotos.");return}if(file.type&&file.type.indexOf("image/")!==0){fail("El archivo no es una imagen.");return}if(file.size>15000000){fail("La foto es demasiado grande (máximo 15 MB por archivo).");return}try{var reader=new FileReader();reader.onerror=function(){fail("No se pudo abrir la foto.")};reader.onload=function(){var im=new Image();im.onerror=function(){fail("Formato no compatible. Prueba JPG o PNG.")};im.onload=function(){try{var canvas=document.createElement("canvas"),w=im.naturalWidth||im.width,h=im.naturalHeight||im.height;if(!w||!h)throw Error("size");var scale=Math.min(1,960/Math.max(w,h)),data="",attempt,ctx;for(attempt=0;attempt<4;attempt++){canvas.width=Math.max(1,Math.round(w*scale));canvas.height=Math.max(1,Math.round(h*scale));ctx=canvas.getContext("2d");ctx.fillStyle="#14221c";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(im,0,0,canvas.width,canvas.height);data=canvas.toDataURL("image/jpeg",Math.max(.48,.72-attempt*.08));if(data.length<=190000)break;scale*=.78}canvas.width=1;canvas.height=1;if(!/^data:image\/jpeg;base64,/.test(data)||data.length>190000)throw Error("encode");ok(data)}catch(e){fail("No se pudo reducir la imagen.")}};im.src=reader.result};reader.readAsDataURL(file)}catch(e){fail("No se pudo importar la imagen.")}}
+el("familyInput").onchange=function(){var input=el("familyInput"),files=[];for(var i=0;i<(input.files||[]).length;i++)files.push(input.files[i]);if(!files.length||familyBusy)return;familyBusy=true;input.disabled=true;el("closeFamily").disabled=true;renderFamily();var pos=0,added=0,skipped=0,lastError="";function done(){familyBusy=false;input.disabled=false;input.value="";el("closeFamily").disabled=false;if(added){if(pref.regions.indexOf("Familia")<0)pref.regions.push("Familia");save("settings",pref);refreshCollection()}renderFamily();text("familyStatus",added+" añadida"+(added===1?"":"s")+(skipped?" · "+skipped+" omitida"+(skipped===1?"":"s")+". "+lastError:"."))}function next(){if(pos>=files.length){done();return}if(family.length>=familyMaxCount){skipped+=files.length-pos;lastError="Se alcanzó el máximo de fotos.";done();return}text("familyStatus","Preparando foto "+(pos+1)+" de "+files.length+"…");compactImage(files[pos++],function(data){var dup=family.some(function(p){return p.url===data});if(dup){skipped++;lastError="Las fotos duplicadas se omiten.";next();return}var copy=family.concat([{region:"Familia",title:"Recuerdo familiar",url:data,family:true,description:"Un recuerdo personal de la familia."}]);if(!saveFamily(copy)){skipped++;lastError="No hay espacio local suficiente o el almacenamiento está desactivado.";next();return}family=copy;added++;next()},function(message){skipped++;lastError=message;next()})}next()};
 var todos=load("todos",[]);if(!Array.isArray(todos))todos=[];
 function updateTodos(){if(!save("todos",todos))text("todoStatus","No se pueden guardar cambios fuera de esta sesión.");renderTodos()}
 function todoButton(label,aria,fn){var b=document.createElement("button");b.type="button";b.textContent=label;b.setAttribute("aria-label",aria);b.onclick=fn;return b}

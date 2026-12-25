@@ -9,8 +9,9 @@ Pantalla inteligente cultural, diseñada para el iPad 2 de 2011 (iOS 9). Españo
 - Reloj y fecha de Oaxaca (UTC−06:00).
 - Clima y pronóstico de Oaxaca mediante Open-Meteo.
 - Calendario mensual, pendientes almacenados en el navegador.
-- 10 fotografías de Oaxaca, Chihuahua y Boston, con fichas culturales y créditos.
-- Rotación de imágenes, selección de colecciones y modo marco.
+- 22 fotografías de Oaxaca, Chihuahua y Boston, con fichas culturales y créditos.
+- Rotación de imágenes con mezcla aleatoria sin repeticiones dentro de cada ciclo, selección de colecciones y modo marco.
+- Colección privada de fotos familiares: importa, nombra y quita fotografías desde el dispositivo.
 - Modo nocturno y calendario de los Boston Red Sox mediante el servicio de estadísticas de MLB.
 
 ## Publicar
@@ -25,7 +26,13 @@ Pantalla inteligente cultural, diseñada para el iPad 2 de 2011 (iOS 9). Españo
 
 El código utiliza HTML, CSS básico, JavaScript ES5 y XMLHttpRequest; no necesita dependencias ni servidor. Se verificó la lógica en una simulación, pero Safari de iOS 9 y las solicitudes HTTPS deben probarse en el dispositivo real. Si una conexión a fotos, clima o MLB falla, la interfaz muestra el estado sin inventar datos.
 
-Los pendientes y ajustes se almacenan localmente en el navegador. No se sincronizan ni se guardan en GitHub, y no generan notificaciones fuera de la página.
+Los pendientes, ajustes y fotos familiares se almacenan localmente en el navegador. No se sincronizan ni se guardan en GitHub, y los pendientes no generan notificaciones fuera de la página.
+
+## Añadir fotos familiares
+
+En CasaHub abre **Fotos familiares**, selecciona una o varias imágenes de la fototeca y espera que se compriman. Se permite un máximo de 30 fotos, limitado también por el espacio local disponible. Se habilita automáticamente la colección Familia, que puedes activar o desactivar desde Ajustes. Puedes editar los nombres y quitar fotos sin afectar las originales. Las fotos familiares se muestran completas, sin recorte.
+
+Importa las fotos desde la aplicación web que vaya a utilizar tu familia (si la agregaste a la pantalla de inicio, ábrela desde allí). Limpiar los datos del navegador o eliminar la aplicación web puede borrar la colección local; conserva siempre las originales. La importación de fotos y las cuotas de almacenamiento se deben verificar en el iPad 2 real.
 
 ## Datos y fotografías
 
