@@ -10,7 +10,8 @@ Pantalla inteligente cultural, diseñada para el iPad 2 de 2011 (iOS 9). Españo
 - Clima y pronóstico de Oaxaca mediante Open-Meteo.
 - Calendario mensual, pendientes almacenados en el navegador.
 - 22 fotografías de Oaxaca, Chihuahua y Boston, con fichas culturales y créditos.
-- Rotación de imágenes con mezcla aleatoria sin repeticiones dentro de cada ciclo, selección de colecciones y modo marco.
+- Rotación de imágenes con mezcla aleatoria sin repeticiones dentro de cada ciclo, transiciones suaves, selección de colecciones y modo marco.
+- Interfaz azul rey con tipografía geométrica y números de reloj de estilo minimalista.
 - Colección privada de fotos familiares: importa, nombra y quita fotografías desde el dispositivo.
 - Modo nocturno y calendario de los Boston Red Sox mediante el servicio de estadísticas de MLB.
 
