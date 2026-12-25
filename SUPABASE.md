@@ -54,6 +54,16 @@ Abre CasaHub desde el icono de la pantalla de inicio del iPad. Fotos familiares 
 
 Para subir, renombrar o borrar fotografías, usa Storage → family-photos desde tu cuenta administrativa de Supabase en el teléfono o la computadora. La lista se actualiza cada dos minutos mientras CasaHub está abierto. También hay un botón Sincronizar ahora. No se almacenan copias permanentes de las fotografías remotas en el dispositivo.
 
+## Panel de administración móvil
+
+Abre [CasaHub Admin](https://eloy785.github.io/CasaHub/admin.html) desde el celular o iPad moderno. Inicia sesión con la segunda cuenta autorizada para administrar el álbum. No uses la cuenta de lectura del iPad de casa.
+
+- Elige varias imágenes y, si quieres, asigna un nombre. El panel las convierte a JPEG y reduce su tamaño a un máximo de 350 KB por imagen, con una dimensión máxima de 1280 px. Los originales no cambian; el procesamiento con canvas no conserva los metadatos EXIF de origen.
+- Puedes ver las fotografías privadas y eliminarlas del álbum previa confirmación. Los archivos que ya existían continúan disponibles.
+- Las sesiones del administrador solo viven en memoria y se pierden al recargar o cerrar la pestaña. No se guardan contraseñas ni tokens de administración en el almacenamiento local.
+- Se utiliza la clave publicable; las políticas de Storage identifican por UUID a las cuentas. El administrador tiene SELECT, INSERT y DELETE únicamente en el bucket familiar. La cuenta del iPad mantiene únicamente SELECT. No se conceden permisos a usuarios anónimos ni de sobrescritura.
+- Límite de 100 fotos para el álbum de CasaHub. La página de administración está diseñada para navegadores actuales; el iPad 2 solo necesita la página principal.
+
 ## Comprobaciones y limitaciones
 
 El álbum solo funciona con conexión a Internet y una sesión autorizada. Si Supabase no responde, las fotos locales y culturales siguen disponibles; la sesión vuelve a intentar la sincronización. Para proteger el rendimiento del iPad 2, se limita el álbum remoto a 100 fotos raíz y a 2 MB por imagen. El código usa XMLHttpRequest, JavaScript ES5 y Blob URLs, sin SDK moderno ni enlaces públicos de fotos. La lógica se probó con respuestas simuladas de Supabase; falta verificar el servicio real y la compatibilidad TLS/CORS/Blob de Safari de iOS 9.

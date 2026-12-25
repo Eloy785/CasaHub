@@ -37,6 +37,10 @@ En CasaHub abre **Fotos familiares**, selecciona una o varias imágenes de la fo
 
 Importa las fotos desde la aplicación web que vaya a utilizar tu familia (si la agregaste a la pantalla de inicio, ábrela desde allí). Limpiar los datos del navegador o eliminar la aplicación web puede borrar la colección local; conserva siempre las originales. La importación de fotos y las cuotas de almacenamiento se deben verificar en el iPad 2 real.
 
+## Administrar el álbum remoto
+
+El propietario de la cuenta de administración puede abrir [CasaHub Admin](https://eloy785.github.io/CasaHub/admin.html) desde su celular para subir fotos comprimidas, ver el álbum y eliminar imágenes. El iPad 2 conserva su cuenta separada de solo lectura. Consulta [SUPABASE.md](SUPABASE.md).
+
 ## Datos y fotografías
 
 - Clima: [Open-Meteo](https://open-meteo.com/).

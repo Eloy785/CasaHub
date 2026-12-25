@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1739"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="CasaHub Admin">
+<meta name="referrer" content="no-referrer"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>CasaHub · Álbum familiar</title>
+<style>
+@font-face{font-family:Space;src:url(fonts/SpaceGrotesk-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Space;src:url(fonts/SpaceGrotesk-Medium.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:Rajdhani;src:url(fonts/Rajdhani-SemiBold.ttf) format("truetype");font-weight:600;font-display:swap}
+*{box-sizing:border-box}html{background:#071329;color:#eff5ff;font-family:Space,-apple-system,BlinkMacSystemFont,"Avenir Next",Arial,sans-serif}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top right,#183d8a 0,#0b1b3b 32%,#071329 75%);line-height:1.5}
+a{color:#a7c8ff}button,input{font:inherit}button,a.btn,label.pick{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.45}
+button,a.btn,label.pick{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:11px 17px;border:1px solid #476ab5;border-radius:10px;background:#183467;color:#fff;font-weight:500;text-decoration:none}
+button.primary,label.pick{background:#2859db;border-color:#5782fb}button.primary:active,label.pick:active{background:#173da2}
+button:focus-visible,a:focus-visible,input:focus-visible,label.pick:focus-within{outline:3px solid #a2c8ff;outline-offset:3px}
+button.danger{color:#ffb4b4;background:#2b203c;border-color:#704b65}button.danger:active{background:#5d2942}
+header{max-width:1024px;margin:0 auto;padding:24px 22px 0;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-family:Rajdhani,Space,sans-serif;font-size:29px;font-weight:600;letter-spacing:1.5px;line-height:1;color:#dbe9ff}
+header a{font-size:13px;text-decoration:none;white-space:nowrap}
+main{max-width:1024px;margin:0 auto;padding:24px 22px 50px}
+h1{font-family:Rajdhani,Space,sans-serif;font-size:44px;line-height:1.1;letter-spacing:-.6px;margin:9px 0 3px;font-weight:600}
+h2{font-size:21px;font-weight:500;margin:0 0 9px}p{margin:0 0 14px;color:#c2d3ef}
+.card{background:#10254b;border:1px solid #2d4e83;border-radius:17px;padding:22px;margin-top:20px;box-shadow:0 12px 30px #050c1a55}
+#loginCard{max-width:470px;margin:32px auto 0}label.field{display:block;font-size:14px;margin:14px 0 6px;color:#e6efff}
+input:not([type=file]){width:100%;height:48px;border:1px solid #4265a5;border-radius:9px;padding:11px;background:#0b1c3d;color:#fff;font-size:16px}
+#loginCard button{width:100%;margin-top:18px}#loginStatus{margin-top:13px}
+.help{font-size:13px;color:#b1c5e8}#loginStatus,#albumStatus,#uploadStatus{white-space:pre-line;overflow-wrap:anywhere;font-size:14px;min-height:20px;color:#b8d2ff}
+.status-error{color:#ffc3c3!important}
+.header-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#albumCount{font-size:14px;color:#a9c5f5}
+#userLabel{font-size:13px;color:#c5d7f9;word-break:break-word}
+.drop{border:1px dashed #6b8cda;border-radius:13px;background:#0c1e42;padding:24px 16px;text-align:center;margin-bottom:13px}
+.drop.drag{background:#173e83;border-color:#b2c9ff}
+.drop .uploadIcon{width:40px;height:40px;margin:0 auto 9px;border-radius:12px;background:#24477c;display:grid;place-items:center;font-size:26px;color:#d6e6ff}
+#files{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+label.pick{margin-top:5px}
+#selection{font-size:14px;color:#b2c9f1;margin:10px 0 0;overflow-wrap:anywhere}
+.selected-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:15px}
+.selected-actions button.primary{flex:1}
+progress{width:100%;height:10px;accent-color:#6ea6ff;margin-top:14px}
+#uploadStatus{margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:16px}
+.photo{overflow:hidden;border-radius:12px;border:1px solid #355686;background:#0b1e3f}
+.thumb{padding:0;border:0;border-radius:0;display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:4/3;background:#142949;overflow:hidden;color:#8da9d6;font-size:12px;text-align:center;cursor:pointer}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.photoInfo{padding:11px}.photoName{font-size:14px;color:#e9f1ff;overflow-wrap:anywhere;line-height:1.3;margin:0 0 4px}
+.photoMeta{font-size:12px;color:#a6bce3;margin-bottom:10px}.photo button{width:100%;min-height:41px;padding:6px;font-size:13px}
+#moreBtn{display:block;margin:18px auto 0;width:100%}
+[hidden]{display:none!important}
+#empty{border:1px dashed #415d8f;border-radius:12px;text-align:center;padding:30px 12px;color:#b9cdef;margin-top:15px}
+dialog{width:min(90vw,660px);max-height:91vh;overflow:auto;padding:16px;border:1px solid #5679c1;border-radius:16px;background:#0b1d3f;color:#fff}
+dialog::backdrop{background:#000b}dialog img{display:block;width:100%;max-height:70vh;object-fit:contain;margin:12px 0 0}
+@media(max-width:650px){header{padding:20px 16px 0}main{padding:18px 16px 30px}.card{padding:16px;margin-top:15px}h1{font-size:38px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#loginCard{margin-top:24px}.selected-actions{flex-wrap:wrap}.selected-actions button.primary{width:100%}.photoInfo{padding:9px}}
+</style></head>
+<body>
+<header><div class="brand">CasaHub</div><a href="./">Ver pantalla CasaHub ↗</a></header>
+<main>
+<div><h1>Álbum familiar</h1><p>Administra las fotos que aparecen en el iPad de casa.</p></div>
+<section id="loginCard" class="card">
+<h2>Inicio de sesión</h2><p class="help">Usa tu cuenta de administración del álbum, no la del iPad.</p>
+<form id="loginForm"><label class="field" for="email">Correo</label><input type="email" id="email" autocomplete="username" required><label class="field" for="password">Contraseña</label><input id="password" type="password" autocomplete="current-password" required><button id="loginBtn" class="primary" type="submit">Entrar</button></form><p id="loginStatus" role="status" aria-live="polite"></p>
+</section>
+<div id="dashboard" hidden>
+<div class="header-row"><span id="userLabel"></span><button id="logoutBtn" type="button">Cerrar sesión</button></div>
+<section class="card"><h2>Subir fotografías</h2>
+<div class="drop" id="drop"><div class="uploadIcon" aria-hidden="true">↑</div><p>Selecciona imágenes de tu galería o arrástralas aquí.</p><label class="pick" for="files">Elegir fotografías</label><input id="files" type="file" accept="image/*" multiple><div id="selection">Ninguna foto seleccionada</div></div>
+<p class="help">Se comprimen a JPG antes de subir, sin modificar tus archivos originales. Hasta 100 fotos en el álbum.</p>
+<label class="field" for="photoTitle">Nombre de las fotos (opcional)</label><input id="photoTitle" type="text" maxlength="65" placeholder="Ej. Navidad en Oaxaca">
+<div class="selected-actions"><button id="clearBtn" type="button" disabled>Limpiar selección</button><button id="uploadBtn" class="primary" type="button" disabled>Subir fotos</button></div>
+<progress id="progress" value="0" max="1" hidden></progress><div id="uploadStatus" role="status" aria-live="polite"></div>
+</section>
+<section class="card"><div class="header-row"><div><h2>Fotografías guardadas</h2><span id="albumCount">0 fotos</span></div><button id="refreshBtn" type="button">Actualizar</button></div><p id="albumStatus" role="status" aria-live="polite"></p><div id="empty" hidden>El álbum está vacío. Añade tu primera fotografía.</div><div class="grid" id="gallery"></div><button id="moreBtn" type="button" hidden>Ver más fotos</button></section>
+</div>
+</main>
+<dialog id="preview"><div class="header-row"><strong id="previewTitle"></strong><button id="closePreview" type="button">Cerrar</button></div><img id="previewImage" alt=""></dialog>
+<script>
+"use strict";
+const CONFIG={"url":"https://kzzzrzmdckrypvwgcloe.supabase.co","key":"sb_publishable_DUdAiXWHyvIIwbrWXpoxzw_Oy7HgQAJ"};
+const ADMIN_ID="b89ff9b5-09f1-4ba1-98a4-b96206c2a97b";
+const BUCKET="family-photos",LIMIT=100,PAGE_SIZE=12,MAX_OUTPUT=350000;
+const $=id=>document.getElementById(id);
+let session=null,refreshing=null,epoch=0,busy=false,photos=[],pending=[],pageSize=PAGE_SIZE,urls=[],renderSeq=0,observer=null,checkedList=false;
+const status=(id,message,error=false)=>{$(id).textContent=message;$(id).classList.toggle("status-error",error)};
+function setBusy(on){busy=on;for(const id of ["logoutBtn","refreshBtn","files","photoTitle","moreBtn"])$(id).disabled=on;$("uploadBtn").disabled=on||!pending.length||!checkedList||photos.length>=LIMIT;$("clearBtn").disabled=on||!pending.length;for(const b of document.querySelectorAll(".photo button"))b.disabled=on}
+function showLoggedIn(on){$("loginCard").hidden=on;$("dashboard").hidden=!on;$("userLabel").textContent=on?session.email:""}
+function releaseGallery(){renderSeq++;if(observer){observer.disconnect();observer=null}for(const url of urls)URL.revokeObjectURL(url);urls=[];$("gallery").textContent="";hidePreview()}
+function hidePreview(){if($("preview").open)$("preview").close();$("previewImage").removeAttribute("src")}
+function reset(){checkedList=false;epoch++;session=null;refreshing=null;releaseGallery();pending=[];photos=[];pageSize=PAGE_SIZE;showLoggedIn(false);setBusy(false);$("password").value="";$("files").value="";$("photoTitle").value="";$("progress").hidden=true;$("selection").textContent="Ninguna foto seleccionada";status("uploadStatus","");status("albumStatus","")}
+function apiError(statusCode,message){const err=new Error(message||("Error "+statusCode));err.status=statusCode;return err}
+async function request(method,path,{body=null,token=null,blob=false,raw=false}={}){const headers={apikey:CONFIG.key};if(token)headers.Authorization="Bearer "+token;if(body!==null){headers["Content-Type"]=raw?"image/jpeg":"application/json";if(raw)headers["x-upsert"]="false"}const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),30000);try{const response=await fetch(CONFIG.url+path,{method,headers,body:body===null?undefined:raw?body:JSON.stringify(body),cache:"no-store",signal:controller.signal,credentials:"omit"});if(!response.ok){throw apiError(response.status,response.status===403?"Esta cuenta no tiene permisos de administración.":response.status===402?"Se alcanzó un límite del proyecto Supabase.":response.status===401?"Sesión no autorizada.":response.status===409?"Ya existe un archivo con ese nombre.":"No se pudo completar la solicitud ("+response.status+").")}if(blob)return await response.blob();if(response.status===204)return null;const text=await response.text();return text?JSON.parse(text):null}catch(e){if(e.status)throw e;throw apiError(0,"No se pudo conectar a Supabase. Revisa tu conexión.")}finally{clearTimeout(timer)}}
+function setSession(data){if(!data||!data.access_token||!data.refresh_token||!data.user||data.user.id!==ADMIN_ID)throw apiError(403,"Esta cuenta no tiene acceso de administración.");session={access:data.access_token,refresh:data.refresh_token,email:data.user.email||"",expires:Date.now()+(Number(data.expires_in)||3600)*1000}}
+async function getToken(force=false){if(!session)throw apiError(401,"Inicia sesión.");if(!force&&session.expires>Date.now()+60000)return session.access;if(!refreshing){const currentEpoch=epoch,refresh=session.refresh;refreshing=request("POST","/auth/v1/token?grant_type=refresh_token",{body:{refresh_token:refresh}}).then(data=>{if(currentEpoch!==epoch)throw apiError(401,"Sesión cerrada.");setSession(data);return session.access}).catch(err=>{if(err.status===400||err.status===401||err.status===403)throw apiError(401,"Sesión caducada.");throw err}).finally(()=>{if(currentEpoch===epoch)refreshing=null})}return refreshing}
+async function authorized(method,path,opts={}){const currentEpoch=epoch;try{let token=await getToken();try{return await request(method,path,{...opts,token})}catch(err){if(err.status!==401)throw err;token=await getToken(true);if(epoch!==currentEpoch)throw apiError(401,"Sesión cerrada.");return await request(method,path,{...opts,token})}}catch(err){if(err.status===401&&epoch===currentEpoch){reset();status("loginStatus","Tu sesión caducó. Vuelve a entrar.",true)}throw err}}
+const objectPath=name=>"/storage/v1/object/"+BUCKET+"/"+encodeURIComponent(name);
+const privatePath=name=>"/storage/v1/object/authenticated/"+BUCKET+"/"+encodeURIComponent(name);
+function displayName(name){return name.replace(/\.(jpeg|jpg|png)$/i,"").replace(/--ch-[a-f0-9]{12}$/i,"").replace(/[_-]+/g," ").trim()||"Recuerdo familiar"}
+function readableSize(bytes){return Number.isFinite(bytes)?Math.round(bytes/1024)+" KB":""}
+function renderGallery(){releaseGallery();const seq=renderSeq;const max=Math.min(pageSize,photos.length);$("albumCount").textContent=photos.length+" de "+LIMIT+" fotos";$("empty").hidden=photos.length!==0;$("moreBtn").hidden=max>=photos.length;
+const observe=(node,load)=>{if(!("IntersectionObserver" in window)){load();return}if(!observer)observer=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){observer.unobserve(e.target);if(e.target._load)e.target._load()}},{rootMargin:"150px"});node._load=load;observer.observe(node)};
+for(const item of photos.slice(0,max)){const card=document.createElement("article");card.className="photo";const thumb=document.createElement("button");thumb.type="button";thumb.className="thumb";thumb.setAttribute("aria-label","Ver "+displayName(item.name));thumb.textContent="Cargando…";thumb.disabled=true;const info=document.createElement("div");info.className="photoInfo";const name=document.createElement("div");name.className="photoName";name.textContent=displayName(item.name);const meta=document.createElement("div");meta.className="photoMeta";meta.textContent=readableSize(Number(item.metadata&&item.metadata.size));const del=document.createElement("button");del.type="button";del.className="danger";del.textContent="Eliminar";del.disabled=busy;del.onclick=()=>deletePhoto(item);info.append(name,meta,del);card.append(thumb,info);$("gallery").append(card);
+observe(thumb,async()=>{try{const b=await authorized("GET",privatePath(item.name),{blob:true});if(seq!==renderSeq||!session)return;if(!b.size||!/^image\/(jpeg|png)$/i.test(b.type))throw Error("Formato");const url=URL.createObjectURL(b);urls.push(url);const im=new Image();im.alt=displayName(item.name);im.src=url;thumb.textContent="";thumb.appendChild(im);thumb.disabled=false;thumb.onclick=()=>{if(seq!==renderSeq)return;$("previewTitle").textContent=displayName(item.name);$("previewImage").src=url;$("previewImage").alt=displayName(item.name);if(typeof $("preview").showModal==="function")$("preview").showModal();else $("preview").setAttribute("open","")}}catch(e){if(seq===renderSeq)thumb.textContent="Vista no disponible"}})}
+}
+async function loadAlbum(){const result=[];let total=0;for(let offset=0;offset<1000;offset+=100){const rows=await authorized("POST","/storage/v1/object/list/"+BUCKET,{body:{prefix:"",limit:100,offset,sortBy:{column:"name",order:"asc"}}});if(!Array.isArray(rows))throw Error("Respuesta de álbum no válida.");for(const row of rows){if(row&&row.id&&typeof row.name==="string"&&!row.name.includes("/")&&/\.(jpe?g|png)$/i.test(row.name))result.push(row)}total+=rows.length;if(rows.length<100)break}photos=result;checkedList=true;renderGallery();status("albumStatus",photos.length>LIMIT?"El álbum supera el límite de visualización del iPad. Elimina algunas fotos.":"Las nuevas fotos aparecen en CasaHub en unos dos minutos.")}
+async function refreshAlbum(){if(busy||!session)return;setBusy(true);status("albumStatus","Consultando álbum…");try{await loadAlbum()}catch(e){status("albumStatus",e.message,true)}finally{setBusy(false)}}
+function selectFiles(files){if(busy)return;pending=Array.from(files).filter(f=>f.type.startsWith("image/")||/\.(jpe?g|png|heic|heif|webp)$/i.test(f.name));$("selection").textContent=pending.length?pending.length+" foto"+(pending.length===1?"":"s")+" seleccionada"+(pending.length===1?"":"s")+(pending.length===1?" · "+pending[0].name:""):"Ninguna foto seleccionada";status("uploadStatus",files.length&&pending.length===0?"Elige archivos de imagen compatibles.":"",files.length&&pending.length===0);setBusy(false)}
+function dataBlob(canvas,q){if(canvas.toBlob)return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error("No se pudo comprimir.")),"image/jpeg",q));const url=canvas.toDataURL("image/jpeg",q),raw=atob(url.split(",")[1]),bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);return Promise.resolve(new Blob([bytes],{type:"image/jpeg"}))}
+async function compress(file){if(file.size>40*1024*1024)throw Error("Imagen demasiado grande (máximo 40 MB de origen).");const encoded=URL.createObjectURL(file),im=new Image(),canvas=document.createElement("canvas");try{await new Promise((resolve,reject)=>{im.onload=resolve;im.onerror=()=>reject(Error("Formato no compatible. Convierte la foto a JPG o PNG."));im.src=encoded});const w=im.naturalWidth,h=im.naturalHeight;if(!w||!h)throw Error("Imagen inválida.");let scale=Math.min(1,1280/Math.max(w,h));const ctx=canvas.getContext("2d");if(!ctx)throw Error("No se pudo abrir la imagen.");for(let step=0;step<7;step++){canvas.width=Math.max(1,Math.round(w*scale));canvas.height=Math.max(1,Math.round(h*scale));ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(im,0,0,canvas.width,canvas.height);const b=await dataBlob(canvas,Math.max(.55,.84-step*.05));if(b.size<=MAX_OUTPUT)return b;scale*=.82}throw Error("No se pudo comprimir la imagen.")}finally{URL.revokeObjectURL(encoded);canvas.width=canvas.height=1;im.src=""}}
+function storageName(file,title,index,count){const base=(title||file.name.replace(/\.[^.]+$/,"")).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Za-z0-9 _-]/g,"").trim().replace(/\s+/g,"_").slice(0,65)||"Recuerdo";const arr=new Uint8Array(6);crypto.getRandomValues(arr);const suffix=Array.from(arr,v=>v.toString(16).padStart(2,"0")).join("");return base+(title&&count>1?"_"+(index+1):"")+"--ch-"+suffix+".jpg"}
+async function uploadPhotos(){if(busy||!session||!pending.length||!checkedList)return;setBusy(true);const files=pending.slice(),baseTitle=$("photoTitle").value.trim();let added=0,skipped=[],total=0;const prog=$("progress");prog.value=0;prog.max=files.length;prog.hidden=false;
+try{await loadAlbum();const capacity=Math.max(0,LIMIT-photos.length);for(let i=0;i<files.length;i++){if(total>=capacity){skipped.push(files[i].name+": límite del álbum");prog.value=i+1;continue}if(!session)break;const file=files[i];status("uploadStatus","Preparando "+(i+1)+" de "+files.length+"…");try{const compressed=await compress(file);if(!session)break;const name=storageName(file,baseTitle,i,files.length);await authorized("POST",objectPath(name),{body:compressed,raw:true});total++;added++}catch(e){skipped.push(file.name+": "+e.message)}prog.value=i+1}
+if(session){pending=[];$("files").value="";$("photoTitle").value="";$("selection").textContent="Ninguna foto seleccionada";try{await loadAlbum()}catch(e){status("albumStatus",e.message,true)}status("uploadStatus",added+" foto"+(added===1?"":"s")+" subida"+(added===1?"":"s")+(skipped.length?" · "+skipped.length+" omitida"+(skipped.length===1?"":"s")+"\n"+skipped.join("\n"):" correctamente."),skipped.length>0)}}catch(e){status("uploadStatus",e.message,true)}finally{prog.hidden=true;setBusy(false)}}
+async function deletePhoto(item){if(busy||!session)return;if(!window.confirm("¿Eliminar «"+displayName(item.name)+"» del álbum? La foto original de tu teléfono no cambia."))return;setBusy(true);status("albumStatus","Eliminando fotografía…");try{await authorized("DELETE","/storage/v1/object/"+BUCKET,{body:{prefixes:[item.name]}});await loadAlbum();if(photos.some(p=>p.name===item.name))throw Error("No se eliminó la fotografía. Comprueba tus permisos.");status("albumStatus","Fotografía eliminada del álbum.")}catch(e){status("albumStatus",e.message,true)}finally{setBusy(false)}}
+$("loginForm").addEventListener("submit",async e=>{e.preventDefault();if(!ADMIN_ID){status("loginStatus","La cuenta de administración aún no está configurada.",true);return}$("loginBtn").disabled=true;status("loginStatus","Conectando…");const password=$("password").value;$("password").value="";try{const data=await request("POST","/auth/v1/token?grant_type=password",{body:{email:$("email").value.trim(),password}});if(!data.user||data.user.id!==ADMIN_ID){if(data.access_token)request("POST","/auth/v1/logout?scope=local",{token:data.access_token}).catch(()=>{});throw apiError(403,"Usa la cuenta de administración, no la cuenta del iPad.")}epoch++;setSession(data);showLoggedIn(true);status("loginStatus","");await refreshAlbum()}catch(e){status("loginStatus",e.message,true)}finally{$("loginBtn").disabled=false}});
+$("logoutBtn").onclick=async()=>{if(busy||!session)return;const token=session.access;reset();status("loginStatus","Sesión cerrada.");try{await request("POST","/auth/v1/logout?scope=local",{token})}catch(e){}};
+$("files").onchange=e=>selectFiles(e.target.files);
+$("clearBtn").onclick=()=>{$("files").value="";selectFiles([])};
+$("uploadBtn").onclick=uploadPhotos;$("refreshBtn").onclick=refreshAlbum;
+$("moreBtn").onclick=()=>{pageSize+=PAGE_SIZE;renderGallery()};
+$("closePreview").onclick=hidePreview;
+$("drop").addEventListener("dragover",e=>{e.preventDefault();if(!busy)$("drop").classList.add("drag")});
+$("drop").addEventListener("dragleave",()=> $("drop").classList.remove("drag"));
+$("drop").addEventListener("drop",e=>{e.preventDefault();$("drop").classList.remove("drag");selectFiles(e.dataTransfer.files)});
+</script></body></html>
