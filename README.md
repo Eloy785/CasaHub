@@ -11,6 +11,7 @@ Pantalla inteligente cultural, diseñada para el iPad 2 de 2011 (iOS 9). Españo
 - Calendario mensual, pendientes almacenados en el navegador.
 - 22 fotografías de Oaxaca, Chihuahua y Boston, con fichas culturales y créditos.
 - Rotación de imágenes con mezcla aleatoria sin repeticiones dentro de cada ciclo, transiciones suaves, selección de colecciones y modo marco.
+- Modo ambiental automático tras 30 segundos de inactividad (ajustable o desactivable): mantiene las fotos, el reloj y el clima visibles. Toca la pantalla para recuperar los controles; también puedes activarlo manualmente.
 - Interfaz azul rey en paneles y controles, fotografías sin tinte de color, y tipografías locales Space Grotesk y Rajdhani.
 - Colección privada de fotos familiares: importa, nombra y quita fotografías desde el dispositivo.
 - Modo nocturno y calendario de los Boston Red Sox mediante el servicio de estadísticas de MLB.
