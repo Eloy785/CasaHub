@@ -2,6 +2,13 @@
 
 CasaHub conserva las fotos culturales y la colección familiar local. El álbum remoto es una colección adicional, opcional y privada. El iPad consulta hasta 100 fotos JPEG o PNG cada dos minutos y descarga únicamente la que toca mostrar.
 
+## Proyecto CasaHub ya configurado
+
+El proyecto y el bucket privado ya existen. CasaHub trae la URL y la clave **publicable** de este proyecto precargadas. Solo falta crear la cuenta de lectura, configurar su política y conectarla. Si reutilizas el código con otro proyecto, sigue todos los pasos de esta guía.
+
+- [Administrar usuarios de CasaHub](https://supabase.com/dashboard/project/kzzzrzmdckrypvwgcloe/auth/users)
+- [Álbum familiar privado](https://supabase.com/dashboard/project/kzzzrzmdckrypvwgcloe/storage/buckets/family-photos)
+
 ## 1. Crear un proyecto y una cuenta de lectura
 
 1. Crea un proyecto dedicado a CasaHub en [Supabase](https://supabase.com/dashboard).
