@@ -14,6 +14,7 @@ Pantalla inteligente cultural, diseñada para el iPad 2 de 2011 (iOS 9). Españo
 - Modo ambiental automático tras 30 segundos de inactividad (ajustable o desactivable): mantiene las fotos, el reloj y el clima visibles. Toca la pantalla para recuperar los controles; también puedes activarlo manualmente.
 - Interfaz azul rey en paneles y controles, fotografías sin tinte de color, y tipografías locales Space Grotesk y Rajdhani.
 - Colección privada de fotos familiares: importa, nombra y quita fotografías desde el dispositivo.
+- Álbum privado de Supabase (opcional): sincroniza nuevas fotos cada 2 minutos mediante una cuenta de solo lectura. Consulta [la configuración del álbum](SUPABASE.md).
 - Modo nocturno y calendario de los Boston Red Sox mediante el servicio de estadísticas de MLB.
 
 ## Publicar
@@ -28,7 +29,7 @@ Pantalla inteligente cultural, diseñada para el iPad 2 de 2011 (iOS 9). Españo
 
 El código utiliza HTML, CSS básico, JavaScript ES5 y XMLHttpRequest; no necesita dependencias ni servidor. Se verificó la lógica en una simulación, pero Safari de iOS 9 y las solicitudes HTTPS deben probarse en el dispositivo real. Si una conexión a fotos, clima o MLB falla, la interfaz muestra el estado sin inventar datos.
 
-Los pendientes, ajustes y fotos familiares se almacenan localmente en el navegador. No se sincronizan ni se guardan en GitHub, y los pendientes no generan notificaciones fuera de la página.
+Los pendientes, ajustes y fotos familiares importadas localmente se almacenan en el navegador. El álbum opcional de Supabase usa almacenamiento privado separado y nunca publica fotos o contraseñas en GitHub. Si eliges mantener sesión, el token de la cuenta de solo lectura se guarda en el navegador. Los pendientes no generan notificaciones fuera de la página.
 
 ## Añadir fotos familiares
 

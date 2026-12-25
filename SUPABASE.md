@@ -1,0 +1,57 @@
+# Álbum familiar privado con Supabase
+
+CasaHub conserva las fotos culturales y la colección familiar local. El álbum remoto es una colección adicional, opcional y privada. El iPad consulta hasta 100 fotos JPEG o PNG cada dos minutos y descarga únicamente la que toca mostrar.
+
+## 1. Crear un proyecto y una cuenta de lectura
+
+1. Crea un proyecto dedicado a CasaHub en [Supabase](https://supabase.com/dashboard).
+2. En Authentication → Users, crea una cuenta de email y contraseña exclusivamente para el iPad. Confirma el correo desde el panel si es necesario. No uses la cuenta de administrador ni compartas la contraseña por mensajes.
+3. Copia el UUID de ese usuario (no la contraseña).
+4. Puedes desactivar los registros públicos de nuevos usuarios en Authentication si este proyecto no necesita registros.
+
+## 2. Crear el álbum privado
+
+En Storage, crea un bucket llamado exactamente `family-photos`.
+
+- Public bucket: **desactivado**.
+- Tamaño máximo por archivo: 2 MB (2,097,152 bytes).
+- Tipos permitidos: `image/jpeg`, `image/png`.
+- Sube las fotos a la raíz del bucket, sin subcarpetas. Usa nombres descriptivos de archivo. JPG/JPEG/PNG solamente; convierte HEIC a JPEG antes de subirlo.
+
+## 3. Limitar la lectura al usuario del iPad
+
+En SQL Editor, reemplaza `UUID_DEL_USUARIO` con el UUID real de la cuenta de lectura y ejecuta:
+
+```sql
+create policy "CasaHub viewer"
+on storage.objects
+for select
+to authenticated
+using (
+  bucket_id = 'family-photos'
+  and (select auth.uid()) = 'UUID_DEL_USUARIO'::uuid
+);
+```
+
+No añadas políticas públicas ni de escritura para esta cuenta. Verifica que el bucket esté privado, que no existan otras políticas de Storage que concedan acceso más amplio a este bucket (las políticas permisivas se combinan con OR) y que una cuenta distinta no pueda listar o descargar el álbum. Tú administras los archivos desde el Dashboard; el usuario del iPad solo puede consultar y descargar.
+
+## 4. Conectar CasaHub
+
+En Settings → API Keys (o el cuadro Connect del proyecto), copia el Project URL y la clave **Publishable** (`sb_publishable_...`). No uses ni compartas `sb_secret_...`, `service_role`, contraseña de base de datos ni credenciales de administrador.
+
+Abre CasaHub desde el icono de la pantalla de inicio del iPad. Fotos familiares → Álbum familiar en la nube:
+- Introduce el Project URL y la clave publicable.
+- Inicia sesión con el correo y contraseña de solo lectura que creaste.
+- Habilita Mantener sesión en este dispositivo de confianza si quieres que se reconecte al reabrir CasaHub; la contraseña no se conserva. Los tokens se guardan localmente y cualquier script de confianza que compartas en el mismo origen web podría acceder a ellos. Usa una cuenta dedicada y evita alojar código no confiable en ese mismo origen.
+- Pulsa Conectar álbum. La colección Familia en la nube se activa automáticamente; puedes desactivarla en Ajustes o incluirla junto con Oaxaca, Chihuahua, Boston y Familia local.
+
+Para subir, renombrar o borrar fotografías, usa Storage → family-photos desde tu cuenta administrativa de Supabase en el teléfono o la computadora. La lista se actualiza cada dos minutos mientras CasaHub está abierto. También hay un botón Sincronizar ahora. No se almacenan copias permanentes de las fotografías remotas en el dispositivo.
+
+## Comprobaciones y limitaciones
+
+El álbum solo funciona con conexión a Internet y una sesión autorizada. Si Supabase no responde, las fotos locales y culturales siguen disponibles; la sesión vuelve a intentar la sincronización. Para proteger el rendimiento del iPad 2, se limita el álbum remoto a 100 fotos raíz y a 2 MB por imagen. El código usa XMLHttpRequest, JavaScript ES5 y Blob URLs, sin SDK moderno ni enlaces públicos de fotos. La lógica se probó con respuestas simuladas de Supabase; falta verificar el servicio real y la compatibilidad TLS/CORS/Blob de Safari de iOS 9.
+
+Referencias oficiales:
+- [Storage buckets](https://supabase.com/docs/guides/storage/buckets/fundamentals)
+- [Access control](https://supabase.com/docs/guides/storage/security/access-control)
+- [API keys](https://supabase.com/docs/guides/getting-started/api-keys)
